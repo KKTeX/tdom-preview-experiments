@@ -246,7 +246,10 @@ def trial(base,browser,doc,edit,mode,out,refs,reference_root,warm=False,burst=Fa
                     code=reply["code"] if reply else None,replyRev=reply["data"].get("srcRev") if reply else None,
                     input_events=page.evaluate("()=>{window.doneObserving=true;return {issued:window.submitted,accepted:window.acceptances,seen:window.seenRevisions}}"),
                     finalRev=status["canonical"]["rev"],shipping=status.get("shipping"),
-                    timing=status.get("lastEdit"),frames=frames)
+                    timing=status.get("lastEdit"),anchor_presented=status.get("canonicalAnchorPresentation"),
+                    shipping_presented=status.get("shippingPresentation"),
+                    edit_anchor_reason=reply["data"].get("canonicalAnchorRefused") if reply else None,
+                    edit_fallback=reply["data"].get("previewFallback") if reply else None,frames=frames)
     finally:
         page.close()
 
@@ -258,6 +261,7 @@ def main():
     p.add_argument("--edit",choices=EDITS)
     p.add_argument("--mode",choices=MODES)
     p.add_argument("--shipping",action="store_true")
+    p.add_argument("--host-defaults",action="store_true")
     p.add_argument("--warm",action="store_true")
     p.add_argument("--burst",action="store_true")
     p.add_argument("--seed",type=int,default=20261207)
@@ -273,7 +277,7 @@ def main():
                    "mixed_plain":"figure","mixed_boxed":"layout"}
         cases=[(d,e,m) for d,e,m in cases if sentinels[d]==e]
     random.Random(args.seed).shuffle(cases)
-    with server(out,shipping=args.shipping) as base, sync_playwright() as pw:
+    with server(out,shipping=args.shipping,host_defaults=args.host_defaults) as base, sync_playwright() as pw:
         browser=pw.chromium.launch(channel="chrome",headless=True)
         refs={d:ref_pages(browser,args.references/(d+"-original")/(d+".pdf")) for d in docs}
         for doc,edit,mode in cases:

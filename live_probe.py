@@ -26,12 +26,13 @@ def fetch(base, route, payload=None):
 
 
 @contextlib.contextmanager
-def server(out, shipping=False):
+def server(out, shipping=False, host_defaults=False):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     env = dict(os.environ, PORT=str(port), TDOM_WORKDIR=str(out/"engine-work"),
-               TDOM_MAX_CHECKPOINTS="8", TDOM_RENDER_CONCURRENCY="1", TDOM_SAMPLE="demo-lua.tex", TDOM_SHIP="1" if shipping else "0")
+               TDOM_MAX_CHECKPOINTS="8", TDOM_RENDER_CONCURRENCY="1", TDOM_SAMPLE="demo-lua.tex", TDOM_SHIP="1" if (shipping or host_defaults) else "0",
+               TDOM_SHIP_PRIVATE_PDF="1", TDOM_CANONICAL_ANCHOR="1" if host_defaults else "0")
     stop = threading.Event()
     with (out/"server.log").open("w") as log:
         proc = subprocess.Popen(["node","--import",str(ROOT/"trial_hooks.mjs"),"server.js"], cwd=ROOT/"engine", env=env, stdout=log,
