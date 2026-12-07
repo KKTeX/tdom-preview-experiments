@@ -75,6 +75,27 @@ def main():
             rows=[r for r in sensitivity if r["series"]=="live" and r["configuration"]==m and r["criterion"]==c and r["calibrated"]=="1"]
             cells.extend(f"{sum(bool(r[key]) for r in rows)}/{len(rows)}" for key in ("stable_local_ms","stable_global_ms"))
         text.append("| "+NAMES[m]+" | "+" | ".join(cells)+" |")
+    loose=[r for r in sensitivity if r["series"]=="live" and r["criterion"]=="one RGB level added" and r["calibrated"]=="1"]
+    base={(r["document"],r["edit"]):r for r in loose if r["configuration"]=="full"}
+    text+=["","| Configuration | Paired stable-local difference with +1 level, ms | Pairs |","|---|---:|---:|"]
+    for m in MODES:
+        values=[]
+        for r in loose:
+            ref=base.get((r["document"],r["edit"]))
+            if r["configuration"]==m and r["stable_local_ms"] and ref and ref["stable_local_ms"]:
+                values.append(float(r["stable_local_ms"])-float(ref["stable_local_ms"]))
+        text.append(f"| {NAMES[m]} | {med(values)} | {len(values)} |")
+    native={(r["document"],r["edit"]):r.get("policy","") for r in live if r["configuration"]=="full"}
+    text+=["","| Native policy | Comparison vs full | Paired local latency difference, ms (+1 level) | Pairs |","|---|---|---:|---:|"]
+    for policy in sorted(set(native.values())-{""}):
+        for m in ("no-provisional","no-patch","canonical-only"):
+            deltas=[]
+            for r in loose:
+                k=(r["document"],r["edit"])
+                ref=base.get(k)
+                if native.get(k)==policy and r["configuration"]==m and r["stable_local_ms"] and ref and ref["stable_local_ms"]:
+                    deltas.append(float(r["stable_local_ms"])-float(ref["stable_local_ms"]))
+            text.append(f"| {policy} | {NAMES[m]} | {med(deltas)} | {len(deltas)} |")
     text+=["","This sensitivity analysis was added after inspecting pilot traces. The second margin is 1/255 in the normalized region or tile mean. Cases whose old or shifted controls pass the tolerance are excluded from this table and retained in the source CSV. It cannot replace the original endpoint.","",
            "この感度分析は予備測定後に追加した。後半2列では領域・タイルの平均誤差の許容値を1/255だけ広げた。旧版や2画素ずれまで許容するケースはこの表の分母から外し、CSVに残した。","",
            "## Repetition, rehearsal and rapid edits / 反復・リハーサル・連続入力","",
