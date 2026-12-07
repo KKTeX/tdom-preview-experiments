@@ -2,7 +2,7 @@
 
 **Whole-document result.** Under the sensitivity criterion allowing one additional RGB level of mean error, the end-of-window stable matches were Full 24/24, Wait for a fresh chunk 24/24, Freeze patch art 24/24, No canonical update 0/24, Canonical surface 24/24. The interventions establish which output paths mattered under these workloads; they do not demonstrate that every edit required all three stages.
 
-**結論。** 平均画素誤差の許容幅を1階調分広げた場合、約12秒以内の全体一致について正本更新の有無で大きな違いが生じた。一方、仮表示やパッチがすべての編集で必要だという結果は得られなかった。下表では当初の厳密な基準と感度分析を併記する。
+**今回の24編集では、正本更新が文書全体の一致を左右した。** 平均画素誤差の許容幅を1階調分広げると、正本を使う4構成はいずれも24/24件で約12秒以内に全体が一致し、正本更新を止めた構成は0/24件だった。一方、仮表示やパッチがすべての編集で必要だという結果は得られなかった。下表では当初の厳密な基準と感度分析を併記する。
 
 ## Five live configurations / 実機での5構成比較
 
@@ -132,6 +132,21 @@ The curves use the original strict criterion and include all 24 assigned cases i
 
 [Primary case data](live/screen.csv) · [Paired comparisons](live/paired.csv) · [Sample-by-sample data](live/screen-traces.jsonl.gz) · [Independent screen controls](screen-controls.csv) · [Capture and follow-up settings](followup-protocol.md) · [Environment](environment.txt)
 
+## Host integration defaults / ホスト既定設定
+
+The host integration enables shipping, private shipping PDFs and canonical anchoring together. The full viewer received exactly the same 24 child-file edits. These are measurements of the configured engine and Chrome embed, not the desktop editor's typing interface.
+
+With the one-level sensitivity margin, stable whole-document agreement was reached in 24/24 control-valid cases. A correct feature response was observed in 24/24 cases, with a median of 1,856 ms among observed responses.
+
+ホスト既定設定では正しい特徴の初回応答を24/24件で観測し、到達ケースの中央値は1,856 msだった。許容差を1階調分広げた感度分析では、全体一致は24/24件。複数の経路を同時に有効にしているため、差を単一の処理には帰属できない。 [Host results](host-defaults/screen.csv)
+
+| Edit response: anchor refusal reason | Cases |
+|---|---:|
+| child-input-path | 6 |
+| child-read-proof | 18 |
+
+A refusal reason describes that edit response only. Other rendering or background updates can still supply the correct image. 拒否理由は編集応答での局所更新判定を示す。最終画像の到達経路をこの値だけで特定することはできない。
+
 ## Page-boundary controls / ページ境界からの再開
 
 The final section was inlined into the root of each mixed-layout fixture to make a late text edit directly addressable. The root-addressed control has a separate source and is kept outside the 24 child-file trials.
@@ -140,6 +155,13 @@ The final section was inlined into the root of each mixed-layout fixture to make
 - mixed_boxed: unedited pixels preserved by inlining = True; admission = resumed; resume page = 6; wave time = 129 ms; matching pages = 6/6.
 
 これらは元の試験より後ろのページを直接編集する追加対照である。再開を受理したか、何ページ目から再開したか、全文組版と画素が一致したかを個別に記録した。 [Page-restart records](tail-restart.json) · [Pinned engine's positive control](page-restart-control.txt)
+
+## Unseen mixed edit sequences / 未使用の連続編集列
+
+- adaptive: 24/24 revisions exact; mean final buffer 1,020 ms. / 編集後の画像生成完了までの平均。
+- paragraph: 24/24 revisions exact; mean final buffer 675 ms. / 編集後の画像生成完了までの平均。
+
+Two three-edit sequences per layout, two repeats per rule. Decisions were fixed from development data. 二つの段幅で同じ編集列を再生し、評価時には選択規則を変更していない。 [Sequence data](sequences.csv)
 
 ## Example / 数式編集の例
 

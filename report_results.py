@@ -4,6 +4,7 @@ import gzip
 import json
 import statistics
 from pathlib import Path
+from collections import Counter
 from prepare import DOCS,EDITS
 from analyse_screen import MODES
 
@@ -175,6 +176,12 @@ def main():
                "The host integration enables shipping, private shipping PDFs and canonical anchoring together. The full viewer received exactly the same 24 child-file edits. These are measurements of the configured engine and Chrome embed, not the desktop editor's typing interface.",
                "",f"With the one-level sensitivity margin, stable whole-document agreement was reached in {sum(bool(r['stable_global_ms']) for r in hs)}/{len(hs)} control-valid cases. A correct feature response was observed in {len(values)}/24 cases, with a median of {med(values)} ms among observed responses.",
                "",f"ホスト既定設定では正しい特徴の初回応答を{len(values)}/24件で観測し、到達ケースの中央値は{med(values)} msだった。許容差を1階調分広げた感度分析では、全体一致は{sum(bool(r['stable_global_ms']) for r in hs)}/{len(hs)}件。複数の経路を同時に有効にしているため、差を単一の処理には帰属できない。 [Host results](host-defaults/screen.csv)"]
+        hr=[json.loads(x) for x in gzip.open(ROOT/"host-defaults/screen-traces.jsonl.gz","rt")]
+        reasons=Counter(str(r.get("edit_anchor_reason") or "none reported") for r in hr if not r.get("error"))
+        text+=["","| Edit response: anchor refusal reason | Cases |","|---|---:|"]
+        for reason,n in sorted(reasons.items()):
+            text.append(f"| {reason} | {n} |")
+        text+=["","A refusal reason describes that edit response only. Other rendering or background updates can still supply the correct image. 拒否理由は編集応答での局所更新判定を示す。最終画像の到達経路をこの値だけで特定することはできない。"]
     if (ROOT/"tail-restart.json").exists():
         text+=["","## Page-boundary controls / ページ境界からの再開","",
                "The final section was inlined into the root of each mixed-layout fixture to make a late text edit directly addressable. The root-addressed control has a separate source and is kept outside the 24 child-file trials.",""]
@@ -196,7 +203,7 @@ def main():
         v=[r for r in loose if r["configuration"]==m]
         headline.append(f"{NAMES[m].split(' / ')[0]} {sum(bool(r['stable_global_ms']) for r in v)}/{len(v)}")
     text[1:1]=["","**Whole-document result.** Under the sensitivity criterion allowing one additional RGB level of mean error, the end-of-window stable matches were "+", ".join(headline)+". The interventions establish which output paths mattered under these workloads; they do not demonstrate that every edit required all three stages.",
-                "", "**結論。** 平均画素誤差の許容幅を1階調分広げた場合、約12秒以内の全体一致について正本更新の有無で大きな違いが生じた。一方、仮表示やパッチがすべての編集で必要だという結果は得られなかった。下表では当初の厳密な基準と感度分析を併記する。"]
+                "", "**今回の24編集では、正本更新が文書全体の一致を左右した。** 平均画素誤差の許容幅を1階調分広げると、正本を使う4構成はいずれも24/24件で約12秒以内に全体が一致し、正本更新を止めた構成は0/24件だった。一方、仮表示やパッチがすべての編集で必要だという結果は得られなかった。下表では当初の厳密な基準と感度分析を併記する。"]
     (ROOT/"findings.md").write_text("\n".join(text)+"\n")
 
 if __name__=="__main__":

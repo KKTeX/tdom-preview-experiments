@@ -46,6 +46,22 @@ def main():
     assert len(read(root/"presentation.csv"))==120
     assert len(read(root/"screen-controls.csv"))==48
     assert len(read(root/"redraw.csv"))==54
+    if (root/"sequences.csv").exists():
+        seq=read(root/"sequences.csv")
+        grouped={}
+        for r in seq:
+            grouped.setdefault((r["layout"],r["sequence"],r["rule"],r["repeat"]),[]).append(r)
+        assert len(grouped)==16
+        for edits in grouped.values():
+            assert [int(r["revision"]) for r in edits]==list(range(1,len(edits)+1))
+            assert len(edits)==3 or int(edits[-1]["wrong_pixels"])>0
+    if (root/"tail-restart.json").exists():
+        tail=json.loads((root/"tail-restart.json").read_text())
+        assert {r["document"] for r in tail}=={"mixed_plain","mixed_boxed"}
+        for r in tail:
+            if "pageMatches" in r:
+                assert len(r["pageMatches"])==r["expectedPages"]
+
 
 if __name__=="__main__":
     main()

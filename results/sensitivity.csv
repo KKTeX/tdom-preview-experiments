@@ -467,3 +467,51 @@ shipping,mixed_plain,layout,full,independent controls,1,4731.7,4731.7
 shipping,mixed_plain,layout,full,one RGB level added,1,4731.7,4731.7
 shipping,mixed_plain,text,full,independent controls,1,4260.1,4260.1
 shipping,mixed_plain,text,full,one RGB level added,1,4260.1,4260.1
+host-defaults,1col_boxed,figure,full,independent controls,1,1751.9,
+host-defaults,1col_boxed,figure,full,one RGB level added,1,1751.9,1751.9
+host-defaults,1col_boxed,formula,full,independent controls,1,2894.5,2894.5
+host-defaults,1col_boxed,formula,full,one RGB level added,1,2894.5,2894.5
+host-defaults,1col_boxed,layout,full,independent controls,1,2823.8,2823.8
+host-defaults,1col_boxed,layout,full,one RGB level added,1,2823.8,2823.8
+host-defaults,1col_boxed,text,full,independent controls,0,1838.4,1838.4
+host-defaults,1col_boxed,text,full,one RGB level added,1,1838.4,1838.4
+host-defaults,1col_plain,figure,full,independent controls,0,4919.3,4919.3
+host-defaults,1col_plain,figure,full,one RGB level added,1,4919.3,4919.3
+host-defaults,1col_plain,formula,full,independent controls,1,3029.9,3029.9
+host-defaults,1col_plain,formula,full,one RGB level added,1,248.4,3029.9
+host-defaults,1col_plain,layout,full,independent controls,0,2962.3,2962.3
+host-defaults,1col_plain,layout,full,one RGB level added,1,2962.3,2962.3
+host-defaults,1col_plain,text,full,independent controls,0,2972.4,2972.4
+host-defaults,1col_plain,text,full,one RGB level added,1,2972.4,2972.4
+host-defaults,2col_boxed,figure,full,independent controls,1,1676.1,1676.1
+host-defaults,2col_boxed,figure,full,one RGB level added,1,1676.1,1676.1
+host-defaults,2col_boxed,formula,full,independent controls,0,1725.9,1725.9
+host-defaults,2col_boxed,formula,full,one RGB level added,1,1725.9,1725.9
+host-defaults,2col_boxed,layout,full,independent controls,1,1834.4,1834.4
+host-defaults,2col_boxed,layout,full,one RGB level added,1,1834.4,1834.4
+host-defaults,2col_boxed,text,full,independent controls,1,1644.5,1644.5
+host-defaults,2col_boxed,text,full,one RGB level added,1,1644.5,1644.5
+host-defaults,2col_plain,figure,full,independent controls,1,1569.5,1569.5
+host-defaults,2col_plain,figure,full,one RGB level added,1,1569.5,1569.5
+host-defaults,2col_plain,formula,full,independent controls,0,1847.8,1847.8
+host-defaults,2col_plain,formula,full,one RGB level added,1,1847.8,1847.8
+host-defaults,2col_plain,layout,full,independent controls,1,2452.9,2452.9
+host-defaults,2col_plain,layout,full,one RGB level added,1,2452.9,2452.9
+host-defaults,2col_plain,text,full,independent controls,0,1867.3,1867.3
+host-defaults,2col_plain,text,full,one RGB level added,1,1867.3,1867.3
+host-defaults,mixed_boxed,figure,full,independent controls,1,1972.9,1972.9
+host-defaults,mixed_boxed,figure,full,one RGB level added,1,1972.9,1972.9
+host-defaults,mixed_boxed,formula,full,independent controls,1,2265.6,2265.6
+host-defaults,mixed_boxed,formula,full,one RGB level added,1,2265.6,2265.6
+host-defaults,mixed_boxed,layout,full,independent controls,1,2906.2,2906.2
+host-defaults,mixed_boxed,layout,full,one RGB level added,1,2906.2,2906.2
+host-defaults,mixed_boxed,text,full,independent controls,0,2263.4,2263.4
+host-defaults,mixed_boxed,text,full,one RGB level added,1,2263.4,2263.4
+host-defaults,mixed_plain,figure,full,independent controls,1,1926.5,1926.5
+host-defaults,mixed_plain,figure,full,one RGB level added,1,1926.5,1926.5
+host-defaults,mixed_plain,formula,full,independent controls,1,1864.6,1864.6
+host-defaults,mixed_plain,formula,full,one RGB level added,1,1864.6,1864.6
+host-defaults,mixed_plain,layout,full,independent controls,1,1750.3,1750.3
+host-defaults,mixed_plain,layout,full,one RGB level added,1,1750.3,1750.3
+host-defaults,mixed_plain,text,full,independent controls,1,2350.5,2350.5
+host-defaults,mixed_plain,text,full,one RGB level added,1,2350.5,2350.5
