@@ -75,6 +75,30 @@ def region_score(image,ref,boxes):
     return max(score(image[i,a:b,c:d],ref[i,a:b,c:d]) for i,a,b,c,d in boxes)
 
 
+def feature_pixels(original,ref):
+    n=min(len(original),len(ref))
+    # Luminance contrast of at least 16/255 selects clearly gained/lost ink.
+    delta=original[:n].astype(np.int16).mean(axis=-1)-ref[:n].astype(np.int16).mean(axis=-1)
+    samples=[]
+    for mask in (delta>=16,delta<=-16):
+        idx=np.nonzero(mask)
+        samples.append((idx,original[:n][idx].astype(np.int16),ref[:n][idx].astype(np.int16)))
+    return samples
+
+
+def feature_score(img,samples):
+    out=[]
+    for idx,old,new in samples:
+        if not len(old):
+            out.append(None)
+            continue
+        observed=img[idx].astype(np.int16)
+        eold=np.max(np.abs(observed-old),axis=1)
+        enew=np.max(np.abs(observed-new),axis=1)
+        out.append(round(float(np.mean(enew<eold)),5))
+    return out
+
+
 MODES=("full","no-provisional","no-patch","no-canonical","canonical-only")
 
 
@@ -113,6 +137,7 @@ def trial(base,browser,doc,edit,mode,out,refs,reference_root,warm=False,burst=Fa
     exact=ref_pages(browser,reference_root/(doc+"-"+edit)/f.name.replace(".tex",".pdf"))
     boxes=groups(original,exact)
     assert boxes
+    features=feature_pixels(original,exact)
     opened=fetch(base,"/open",{"text":f.read_text(),"filePath":str(f),"projectRoot":str(root)})
     rev=opened["layoutSrcRev"]
     page=browser.new_page(viewport={"width":800,"height":H*COUNT+10},device_scale_factor=1)
@@ -167,6 +192,16 @@ def trial(base,browser,doc,edit,mode,out,refs,reference_root,warm=False,burst=Fa
           window.start=performance.now();send(final,prefix.length);
         }""",{"prefix":peers,"final":payload})
         frames=[]
+        evidence=(doc=="1col_boxed" and edit=="formula")
+        if evidence:
+            i,a,b,c,d=boxes[0]
+            def save_crop(image,label):
+                # All four crops use the same page coordinates, with a small context margin.
+                region=image[i,max(a-12,0):min(b+12,H),max(c-12,0):min(d+12,W)]
+                Image.fromarray(region).save(out/(doc+"-"+edit+"-"+mode+"-"+label+".png"))
+            save_crop(before,"before")
+            save_crop(exact,"reference")
+        captured=False
         while True:
             lo=page.evaluate("performance.now()-window.start")
             im=snap()
@@ -175,8 +210,13 @@ def trial(base,browser,doc,edit,mode,out,refs,reference_root,warm=False,burst=Fa
             local=region_score(im,exact,boxes)
             global_error=score(im[:len(exact)],exact,True)
             frames.append(dict(lo=round(lo,1),hi=round(hi,1),local=local,global_error=global_error,
-                               count=len(st),old=region_score(im,before,boxes),state=st))
+                               count=len(st),old=region_score(im,before,boxes),feature=feature_score(im,features),state=st))
+            if evidence and not captured and frames[-1]["old"]>0:
+                save_crop(im,"first-change")
+                captured=True
             if hi>=DURATION*1000:
+                if evidence:
+                    save_crop(im,"last")
                 break
             page.wait_for_timeout(80)
         reply=page.evaluate("window.reply")

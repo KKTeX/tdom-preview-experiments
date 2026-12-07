@@ -43,6 +43,11 @@ def reduce_case(r):
                apparent_local_regressions=sum(x and not y for x,y in zip(loc,loc[1:])),
                last_local_error=f[-1]["local"],last_global_error=f[-1]["global_error"],
                **r["gates"])
+    if "feature" in f[0]:
+        def visible(frame):
+            gain,loss=frame["feature"]
+            return gain is not None and gain>=0.9 and (loss is None or loss>=0.9)
+        row["first_feature_ms"]=next((s["hi"] for s in f if visible(s)),"")
     return row
 
 
