@@ -1,0 +1,8 @@
+\begin{tikzpicture}[font=\small]
+\foreach \x/\name/\labeltext/\dy in {0/reference/基準と一致/0,5/old/旧記号が残る/0,10/reference/式が下にずれる/-0.22}{
+\node at (\x,0.75) {\labeltext};
+\draw[gray] (\x-2.35,-.65) rectangle (\x+2.35,.46);
+\node[inner sep=0] at (\x,\dy) {\includegraphics[width=4.35cm]{figs/formula-\name.png}};
+\draw[densely dotted] (\x-2.23,-.28) -- (\x+2.23,-.28);
+}
+\end{tikzpicture}

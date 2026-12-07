@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small]
+\foreach \x/\labeltext in {0/編集したページ,3.5/後続ページ}{
+\draw (\x,0) rectangle ++(2.7,2.9);
+\node at (\x+1.35,-.34) {\labeltext};
+\foreach \y in {.4,.6,.8,1.9,2.1,2.3,2.5}
+  \draw[gray] (\x+.25,\y) -- ++(2.1,0);
+}
+\draw[very thick] (.16,.78) rectangle (2.53,2.14);
+\node at (1.3,1.48) {$A=\sqrt{\cdots}$};
+\draw[blue!70!black,thick] (.61,1.22) rectangle (1.07,1.7);
+\draw[step=.3,gray,very thin] (3.8,.9) grid (5.7,1.8);
+\node[align=left,anchor=west,text width=6.2cm] at (7,1.5)
+{小枠：変更した記号の形と位置\\太枠：式と前後の行の配置\\全体：ページ数と全ページの各区画};
+\end{tikzpicture}
