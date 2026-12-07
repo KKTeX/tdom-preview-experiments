@@ -51,6 +51,7 @@ def run_strategy(work,layout,source,old,reference,strategy):
         bottom=lines[max(0,len(lines)-2)][1]+1
         screen=old.copy();screen[:bottom]=limited[:bottom]
         first=(time.perf_counter_ns()-start)/1e6
+        initial_screen=screen.copy()
         whole=render(work,layout,source,"paragraph")
         mismatch=bool(np.any(screen!=whole))
         if mismatch:
@@ -64,10 +65,11 @@ def run_strategy(work,layout,source,old,reference,strategy):
         else:
             screen[:]=whole
         first=(time.perf_counter_ns()-start)/1e6
+        initial_screen=screen
         mismatch=False
     elapsed=(time.perf_counter_ns()-start)/1e6
     wrong=int(np.any(screen!=reference,axis=2).sum())
-    return first,elapsed,mismatch,wrong
+    return first,elapsed,mismatch,wrong,int(np.any(initial_screen!=reference,axis=2).sum())
 
 
 def main():
@@ -85,14 +87,14 @@ def main():
             refs[layout,b]=render(d,layout,paragraph.replace(a,b),"ref"+str(len(refs)))
     with (out/"fragments.csv").open("w",newline="") as f:
         w=csv.writer(f,lineterminator="\n")
-        w.writerow(["layout","split","before","after","rule","chosen","repeat","first_buffer_ms","final_buffer_ms","escalated","wrong_pixels"])
+        w.writerow(["layout","split","before","after","rule","chosen","repeat","first_buffer_ms","final_buffer_ms","escalated","wrong_pixels","initial_wrong_pixels"])
         for n,(layout,split,a,b,rule,i) in enumerate(jobs):
             d=out/str(n)
             shutil.copytree(ROOT/"fixtures",d)
             # Predefined rule, independent of the measured output.
             chosen=("bounded-then-validate" if len(a)==len(b) else "paragraph") if rule=="adaptive" else rule
-            first,last,esc,wrong=run_strategy(d,layout,paragraph.replace(a,b),refs[layout,"old"],refs[layout,b],chosen)
-            w.writerow([layout,split,a,b,rule,chosen,i,round(first,1),round(last,1),int(esc),wrong])
+            first,last,esc,wrong,early_wrong=run_strategy(d,layout,paragraph.replace(a,b),refs[layout,"old"],refs[layout,b],chosen)
+            w.writerow([layout,split,a,b,rule,chosen,i,round(first,1),round(last,1),int(esc),wrong,early_wrong])
             f.flush()
             shutil.rmtree(d)   # this trial's newly created scratch directory only
 

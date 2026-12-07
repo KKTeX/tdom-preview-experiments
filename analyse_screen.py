@@ -30,6 +30,14 @@ def reduce_case(r):
         row["error"]="edit response or source revision invalid"
         return row
     f=r["frames"]
+    if r["configuration"]=="no-canonical" and (r["finalRev"]>r["initial"] or
+        any(pg["c"] and pg["r"]>r["initial"] for frame in f for pg in frame["state"])):
+        row["error"]="post-edit canonical generation or display leaked into no-canonical trial"
+        return row
+    if r["configuration"]=="canonical-only" and any(not pg["c"] and pg["p"]==r["replyRev"]
+        for frame in f for pg in frame["state"]):
+        row["error"]="edited provisional display observed in canonical-only trial"
+        return row
     loc=[s["local"]<=r["local_tol"] for s in f]
     glob=[a and s["count"]==r["expected_pages"] and s["global_error"]<=r["global_tol"] for a,s in zip(loc,f)]
     if not r["valid_control"]:
