@@ -23,3 +23,28 @@ To reproduce both measurements from the repository root, run the following comma
 
     python3 pilot.py runs/reference-pilot
     python3 single_pass.py runs/reference-pilot runs/single-pass
+
+## Live viewer and supplementary experiments / 実機測定と補足実験
+
+The [screen protocol](results/screen-method.md) specifies what the five interventions change, how a screenshot is scored, and which computations remain shared. The [follow-up protocol](results/followup-protocol.md) defines the six sentinel cases, the rehearsal and the three-edit burst. The operational definitions matter particularly for two-column and mixed-layout documents: the stock viewer can retain canonical pages instead of showing provisional glyphs.
+
+全5構成を6文書・4編集で調べる。部分組版の速度、同じ組版出力の描画範囲、旧位置と新位置の違い、ページ一括と領域別の提示規則は、それぞれの入力をそろえた補足実験で測る。各プログラムは生成物を新規ディレクトリに書き込む。実行は逐次とし、TeXの常駐プロセスやChromeを使う測定を重ねない。
+
+After the reference pilot, reproduce the comparisons below. The independent screen controls also require the single-pass PDFs in `runs/single-pass-dec07`. Use the corresponding directories from your reference build or reproduce the reference series under these names. The screen and presentation scripts require an installed Google Chrome; `uv` supplies their pinned Python dependencies.
+
+```sh
+uv run --script calibrate.py runs/reference-pilot-dec07 runs/single-pass-dec07 runs/calibration.csv
+uv run --script redraw.py runs/reference-pilot-dec07 runs/redraw.csv
+uv run --script placement.py runs/reference-pilot-dec07 runs/placement.csv
+uv run --script screen_trials.py runs/live
+python3 analyse_screen.py runs/live runs/live-summary
+uv run --script screen_trials.py runs/shipping --mode full --shipping
+uv run --script screen_trials.py runs/repeat --sentinels --seed 20261209
+uv run --script screen_trials.py runs/warm --sentinels --warm --seed 20261210
+uv run --script screen_trials.py runs/burst --sentinels --burst --seed 20261211
+uv run --script screen_controls.py runs/reference-pilot-dec07 runs/controls
+uv run --script presentation.py runs/reference-pilot-dec07 runs/presentation
+uv run --script fragment_trials.py runs/fragments
+```
+
+For the four intentionally smaller live blocks, use `analyse_screen.py --partial` with the appropriate input and output directory. The full series requires all 120 distinct assignments. A timeout is retained as an unreached endpoint. A failed request or setup remains a failed assigned trial.
