@@ -1,0 +1,25 @@
+\begin{figure}[tbp]
+\centering
+\input{assets/geometry.tikz}
+\caption{Triangle $ABC$, its circumcircle and incircle, medians, midpoint triangle, and angle annotations.}
+\label{fig:geometry}
+\end{figure}
+\section{Raster image and numerical table}
+Figure~\ref{fig:geometry} is generated from vector instructions, whereas Figure~\ref{fig:photo} is loaded from a JPEG file. Both use the available column width. These distinct representations allow the same document to contain typesetting work and image-loading work.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{assets/mountains.jpg}
+\caption{Fronalpstock, Switzerland. Photograph by Michael Moser; CC0, via Wikimedia Commons.}
+\label{fig:photo}
+\end{figure}
+Table~\ref{tab:values} lists illustrative triangle dimensions and areas rounded to one decimal place. It contains five columns and ten data rows. Only the top rule, the rule below the header, and the bottom rule are drawn.
+\begin{table}[tbp]
+\centering
+\caption{Illustrative triangle data; these are not experimental measurements.}
+\label{tab:values}
+\input{assets/table.tex}
+\end{table}
+\section{Following text}
+The material after the edited region is retained to observe downstream changes in line breaks, float placement, and pagination. The input content is shared across conditions. Differences in layout are expected between one-column and two-column documents; each preview must therefore be compared with the reference output for its own condition.
+
+Equation~\ref{eq:area}, Figure~\ref{fig:geometry}, Figure~\ref{fig:photo}, and Table~\ref{tab:values} also provide cross-references whose resolved values can be checked after compilation. These references do not establish that the preview system supports every possible document or package.

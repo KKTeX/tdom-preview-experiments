@@ -1,0 +1,16 @@
+\documentclass[10pt]{article}
+\input{preamble.tex}
+\begin{document}
+\input{before.tex}
+\input{block.tex}
+\input{after.tex}
+
+% Standard article transition: new page, flush pending floats.
+\twocolumn
+\input{mixed-before.tex}
+\input{mixed-block.tex}
+\input{mixed-after.tex}
+
+\onecolumn
+\input{mixed-ending.tex}
+\end{document}

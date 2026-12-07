@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=0.13\linewidth,y=0.13\linewidth,line width=0.6pt]
+\coordinate (A) at (-2.598076,-1.5);
+\coordinate (B) at (2.598076,-1.5);
+\coordinate (C) at (0,3);
+\coordinate (D) at ($(A)!0.5!(B)$);
+\coordinate (E) at ($(B)!0.5!(C)$);
+\coordinate (F) at ($(C)!0.5!(A)$);
+\path[name path=medianA] (A)--(E);
+\path[name path=medianB] (B)--(F);
+\path[name intersections={of=medianA and medianB,by=O}];
+\fill[blue!5] (A)--(B)--(C)--cycle;
+\draw[blue!65!black] (O) circle[radius=0.39\linewidth];
+\draw[orange!80!black] (O) circle[radius=0.195\linewidth];
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[dashed,gray] (A)--(E) (B)--(F) (C)--(D);
+\draw[dotted,blue!70!black] (D)--(E)--(F)--cycle;
+\draw[orange!80!black] (O)--(E);
+\pic[draw,angle radius=4mm,"$\alpha$",angle eccentricity=1.6] {angle=B--A--C};
+\pic[draw,angle radius=4mm,"$\beta$",angle eccentricity=1.6] {angle=C--B--A};
+\pic[draw,angle radius=3mm] {right angle=O--D--B};
+\fill (A) circle (1.3pt) node[below left] {$A$};
+\fill (B) circle (1.3pt) node[below right] {$B$};
+\fill (C) circle (1.3pt) node[above] {$C$};
+\fill (D) circle (1.1pt) node[below] {$D$};
+\fill (E) circle (1.1pt) node[right] {$E$};
+\fill (F) circle (1.1pt) node[left] {$F$};
+\fill (O) circle (1.3pt) node[below left] {$O$};
+\node[above right] at ($(O)!0.5!(E)$) {$r$};
+\end{tikzpicture}

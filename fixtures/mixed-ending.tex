@@ -1,0 +1,13 @@
+\section{Return to a single column}
+This final section returns to a full-width layout after the two-column region. The transition flushes pending floats and starts a new page. It provides a downstream region for checking whether changes made earlier in the document affect the final page layout and cross-references.
+
+The first geometric drawing is Figure~\ref{fig:geometry}, and its two-column counterpart is Figure~\ref{fig:geometry-two}. The corresponding mathematical expressions are Equations~\ref{eq:area} and~\ref{eq:area-two}. The content is shared, but each layout has its own reference output. The comparison must preserve column widths, float placement, page breaks, and the relationship between each caption and its object.
+
+\begin{table}[htbp]
+\centering
+\caption{The same illustrative data in the final single-column region.}
+\label{tab:return}
+\input{assets/table.tex}
+\end{table}
+
+The repeated data provide a final content check after both layout transitions. No measured performance values are reported in this document. The sources are intended for controlled edits and later comparison against a fully compiled reference.
