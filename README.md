@@ -12,3 +12,14 @@ Python 3、TeX Live、LuaLaTeX、latexmkを使用する。例えば以下のコ�
     python3 prepare.py 1col_plain formula runs/formula-01
 
 出力は runs/formula-01/1col_plain.pdf。引数 --help で文書と編集の一覧を表示できる。元の入力は fixtures に保持する。写真の出典とライセンスは fixtures/assets/image-source.json に記録した。
+
+## Pilot results / 予備測定
+
+- [English and Japanese report / 日英の実験結果](results/reference-pilot.md)
+- [Fresh reference builds / 新規ビルド](results/pilot.csv)
+- [Direct LuaLaTeX measurements / 単回実行](results/single-pass.csv)
+
+To reproduce both measurements from the repository root, run the following commands sequentially. Both output directories must be new. Page comparison requires Poppler's `pdftoppm`.
+
+    python3 pilot.py runs/reference-pilot
+    python3 single_pass.py runs/reference-pilot runs/single-pass
