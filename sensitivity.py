@@ -16,7 +16,10 @@ def main():
     with (root/"sensitivity.csv").open("w",newline="") as f:
         w=csv.writer(f,lineterminator="\n")
         w.writerow(["series","document","edit","configuration","criterion","calibrated","stable_local_ms","stable_global_ms"])
-        for series in ("live","repeat","warm","burst","shipping"):
+        series_list=["live","repeat","warm","burst","shipping"]
+        if (root/"host-defaults/screen-traces.jsonl.gz").exists():
+            series_list.append("host-defaults")
+        for series in series_list:
             with gzip.open(root/series/"screen-traces.jsonl.gz","rt") as z:
                 for line in z:
                     r=json.loads(line)

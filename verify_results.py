@@ -17,14 +17,17 @@ def read(path):
 
 
 def main():
-    for series in ("live","repeat","warm","burst","shipping"):
+    series_names=["live","repeat","warm","burst","shipping"]
+    if (root/"host-defaults/screen.csv").exists():
+        series_names.append("host-defaults")
+    for series in series_names:
         sub=root/series
         with gzip.open(sub/"screen-traces.jsonl.gz","rt") as f:
             raw=[json.loads(line) for line in f]
         rows=read(sub/"screen.csv")
-        flags=("full",) if series=="shipping" else MODES
+        flags=("full",) if series in ("shipping","host-defaults") else MODES
         expected={(d,e,m) for d in DOCS for e in EDITS for m in flags
-                  if series in ("live","shipping") or sentinels[d]==e}
+                  if series in ("live","shipping","host-defaults") or sentinels[d]==e}
         assert len(raw)==len(rows)==len(expected)
         assert {(r['doc'],r['edit'],r['configuration']) for r in raw}==expected
         for trial,row in zip(raw,rows):

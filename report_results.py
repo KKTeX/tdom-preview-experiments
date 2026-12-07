@@ -163,6 +163,23 @@ def main():
            "作動数はその処理を観測した試行数である。経路を通らなかった場合と、経路を通ったが追加の表示待ちが生じなかった場合がある。",
            "", "![Stable agreement by time](screen-agreement.png)"]
     text+=["","[Primary case data](live/screen.csv) · [Paired comparisons](live/paired.csv) · [Sample-by-sample data](live/screen-traces.jsonl.gz) · [Independent screen controls](screen-controls.csv) · [Capture and follow-up settings](followup-protocol.md) · [Environment](environment.txt)"]
+    if (ROOT/"host-defaults/screen.csv").exists():
+        host=read("host-defaults/screen.csv");coverage(host,24)
+        hs=[r for r in sensitivity if r["series"]=="host-defaults" and r["criterion"]=="one RGB level added" and r["calibrated"]=="1"]
+        values=[float(r["first_feature_ms"]) for r in host if r.get("first_feature_ms") and not r["error"]]
+        text+=["","## Host integration defaults / ホスト既定設定","",
+               "The host integration enables shipping, private shipping PDFs and canonical anchoring together. The full viewer received exactly the same 24 child-file edits. These are measurements of the configured engine and Chrome embed, not the desktop editor's typing interface.",
+               "",f"With the one-level sensitivity margin, stable whole-document agreement was reached in {sum(bool(r['stable_global_ms']) for r in hs)}/{len(hs)} control-valid cases. A correct feature response was observed in {len(values)}/24 cases, with a median of {med(values)} ms among observed responses.",
+               "",f"ホスト既定設定では正しい特徴の初回応答を{len(values)}/24件で観測し、到達ケースの中央値は{med(values)} msだった。許容差を1階調分広げた感度分析では、全体一致は{sum(bool(r['stable_global_ms']) for r in hs)}/{len(hs)}件。複数の経路を同時に有効にしているため、差を単一の処理には帰属できない。 [Host results](host-defaults/screen.csv)"]
+    if (ROOT/"tail-restart.json").exists():
+        text+=["","## Page-boundary controls / ページ境界からの再開","",
+               "The final section was inlined into the root of each mixed-layout fixture to make a late text edit directly addressable. The root-addressed control has a separate source and is kept outside the 24 child-file trials.",""]
+        for c in json.loads((ROOT/"tail-restart.json").read_text()):
+            text.append(f"- {c['document']}: unedited pixels preserved by inlining = {c.get('inlinePreservesOriginal')}; admission = {c.get('admission',{}).get('mode',c.get('error','unknown'))}; resume page = {c.get('admission',{}).get('fromPage','—')}; wave time = {c.get('waveMs','—')} ms; matching pages = {sum(c.get('pageMatches',[]))}/{c.get('expectedPages','—')}.")
+        text+=["","これらは元の試験より後ろのページを直接編集する追加対照である。再開を受理したか、何ページ目から再開したか、全文組版と画素が一致したかを個別に記録した。 [Page-restart records](tail-restart.json) · [Pinned engine's positive control](page-restart-control.txt)"]
+    if (ROOT/"formula-example.png").exists():
+        text+=["","## Example / 数式編集の例","","![Cropped formula edit before and after under full and no-canonical conditions](formula-example.png)","",
+               "Identical page coordinates from the single-column boxed formula repetition, enlarged for comparison. The independent reference uses the edited source. Timing and revision labels are recorded in the repeat traces."]
     (ROOT/"findings.md").write_text("\n".join(text)+"\n")
 
 if __name__=="__main__":
