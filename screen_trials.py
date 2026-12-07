@@ -106,7 +106,7 @@ def viewer_script():
     return s
 
 
-def trial(base,browser,doc,edit,mode,out,refs,reference_root):
+def trial(base,browser,doc,edit,mode,out,refs,reference_root,warm=False,burst=False):
     root=ROOT/"fixtures"
     f=root/(doc+".tex")
     original=refs[doc]
@@ -124,9 +124,20 @@ def trial(base,browser,doc,edit,mode,out,refs,reference_root):
     def snap():
         return pixels(page.screenshot(clip=clip)).reshape(COUNT,H,W,3)
     try:
-        page.wait_for_function("""([r,n])=>{const pages=[...document.querySelectorAll('#pages .page:not(.phantom)')];
-        return pages.length===n && pages.every(e=>+e.dataset.canonPresentedRev===r && e.classList.contains('is-final')
-        && e.querySelector('img.canon')?.complete)}""",arg=[rev,len(original)],timeout=45000)
+        def settled(revision,count):
+            page.wait_for_function("""([r,n])=>{const pages=[...document.querySelectorAll('#pages .page:not(.phantom)')];
+            return pages.length===n && pages.every(e=>+e.dataset.canonPresentedRev===r && e.classList.contains('is-final')
+            && e.querySelector('img.canon')?.complete)}""",arg=[revision,count],timeout=45000)
+        settled(rev,len(original))
+        name,old,new=EDITS[edit]
+        source=(root/name).read_text()
+        assert source.count(old)==1
+        if warm:
+            for text,npages in [(source.replace(old,new),len(exact)),(source,len(original))]:
+                rehearse=fetch(base,"/edit",{"rev":rev,"start":0,"end":0,"text":"",
+                    "overlays":[{"filePath":str(root/name),"text":text}]})
+                rev=rehearse["srcRev"]
+                settled(rev,npages)
         page.evaluate("mode=>window.studyArm(mode)",mode)
         before=snap()
         pos=page.evaluate(STATE)
@@ -136,12 +147,25 @@ def trial(base,browser,doc,edit,mode,out,refs,reference_root):
         old_error=region_score(before,exact,boxes)
         # Controls determine whether this screen pipeline discriminates this edit.
         threshold_ok=old_error>local_tol and all(region_score(np.roll(exact,2,axis=ax),exact,boxes)>local_tol for ax in (1,2))
-        name,old,new=EDITS[edit]
-        source=(root/name).read_text()
-        assert source.count(old)==1
         payload={"studyMode":mode,"rev":rev,"start":0,"end":0,"text":"","overlays":[{"filePath":str(root/name),"text":source.replace(old,new)}]}
-        page.evaluate("""payload=>{window.start=performance.now();window.reply=null;fetch('/edit',{method:'POST',
-          headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(async r=>window.reply={code:r.status,data:await r.json()});}""",payload)
+        peers=[]
+        if burst:
+            alternatives={"text":["baseline input","modified input"],"formula":[r"B=\sqrt",r"C=\sqrt"],
+                          "figure":["line width=0.8pt","line width=1.0pt"],
+                          "layout":[r"width=0.9\linewidth",r"width=0.7\linewidth"]}
+            for token in alternatives[edit]:
+                peers.append({**payload,"overlays":[{"filePath":str(root/name),"text":source.replace(old,token)}]})
+        page.evaluate("""async ({prefix,final})=>{
+          window.reply=null;window.acceptances=[];window.submitted=[];
+          const send=(p,i)=>{const at=performance.now();window.submitted.push(at);
+            if(i>0) delete p.rev;
+            return fetch('/edit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)})
+              .then(async r=>{const reply={code:r.status,data:await r.json()};
+                 window.acceptances[i]={code:r.status,rev:reply.data.srcRev,ms:performance.now()};
+                 if(i===prefix.length)window.reply=reply;});};
+          for(const [i,p] of prefix.entries()){send(p,i);await new Promise(r=>setTimeout(r,150));}
+          window.start=performance.now();send(final,prefix.length);
+        }""",{"prefix":peers,"final":payload})
         frames=[]
         while True:
             lo=page.evaluate("performance.now()-window.start")
@@ -157,10 +181,11 @@ def trial(base,browser,doc,edit,mode,out,refs,reference_root):
             page.wait_for_timeout(80)
         reply=page.evaluate("window.reply")
         status=fetch(base,"/status")
-        return dict(doc=doc,edit=edit,configuration=mode,gates=page.evaluate("window.studyCounts()"),initial=rev,policy=opened["previewPolicy"],mode=opened["mode"],
+        return dict(doc=doc,edit=edit,configuration=mode,warm=warm,burst=burst,gates=page.evaluate("window.studyCounts()"),initial=rev,policy=opened["previewPolicy"],mode=opened["mode"],
                     expected_pages=len(exact),old_pages=len(original),boxes=boxes,local_tol=local_tol,
                     global_tol=global_tol,old_error=old_error,valid_control=threshold_ok,
                     code=reply["code"] if reply else None,replyRev=reply["data"].get("srcRev") if reply else None,
+                    input_events=page.evaluate("({issued:window.submitted,accepted:window.acceptances})"),
                     finalRev=status["canonical"]["rev"],shipping=status.get("shipping"),
                     timing=status.get("lastEdit"),frames=frames)
     finally:
@@ -174,19 +199,27 @@ def main():
     p.add_argument("--edit",choices=EDITS)
     p.add_argument("--mode",choices=MODES)
     p.add_argument("--shipping",action="store_true")
+    p.add_argument("--warm",action="store_true")
+    p.add_argument("--burst",action="store_true")
+    p.add_argument("--seed",type=int,default=20261207)
+    p.add_argument("--sentinels",action="store_true",help="Stratified repeat, one prespecified edit per fixture")
     p.add_argument("--references",type=Path,default=ROOT/"runs/reference-pilot-dec07")
     args=p.parse_args()
     out=args.out.resolve()
     out.mkdir(parents=True,exist_ok=False)
     docs=[args.document] if args.document else sorted(DOCS)
     cases=[(d,e,m) for d in docs for e in ([args.edit] if args.edit else EDITS) for m in ([args.mode] if args.mode else MODES)]
-    random.Random(20261207).shuffle(cases)
+    if args.sentinels:
+        sentinels={"1col_plain":"text","1col_boxed":"formula","2col_plain":"layout","2col_boxed":"formula",
+                   "mixed_plain":"figure","mixed_boxed":"layout"}
+        cases=[(d,e,m) for d,e,m in cases if sentinels[d]==e]
+    random.Random(args.seed).shuffle(cases)
     with server(out,shipping=args.shipping) as base, sync_playwright() as pw:
         browser=pw.chromium.launch(channel="chrome",headless=True)
         refs={d:ref_pages(browser,args.references/(d+"-original")/(d+".pdf")) for d in docs}
         for doc,edit,mode in cases:
             try:
-                result=trial(base,browser,doc,edit,mode,out,refs,args.references)
+                result=trial(base,browser,doc,edit,mode,out,refs,args.references,warm=args.warm,burst=args.burst)
             except Exception as err:
                 result=dict(doc=doc,edit=edit,configuration=mode,error=str(err))
             (out/(doc+"-"+edit+"-"+mode+".json")).write_text(json.dumps(result))

@@ -23,7 +23,10 @@ def reduce_case(r):
     row=dict(document=r["doc"],edit=r["edit"],configuration=r["configuration"],error=r.get("error",""))
     if row["error"]:
         return row
-    if r["code"]!=200 or r["replyRev"]!=r["initial"]+1:
+    count=3 if r.get("burst") else 1
+    accepted=r.get("input_events",{}).get("accepted",[])
+    if r["code"]!=200 or r["replyRev"]!=r["initial"]+count or (count>1 and
+        ([el.get("rev") if el and el.get("code")==200 else None for el in accepted]!=list(range(r["initial"]+1,r["initial"]+count+1)))):
         row["error"]="edit response or source revision invalid"
         return row
     f=r["frames"]

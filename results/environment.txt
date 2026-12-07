@@ -1,0 +1,13 @@
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+Apple M4
+hw.memsize: 17179869184
+v24.14.0
+Python 3.13.7
+Google Chrome 158.0.8127.108
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)
+Development id: 7724
+Latexmk, John Collins, 25 November 2026. Version 4.90
+pdftocairo version 26.04.0
+ca21f5737390631fbf1c529bfe4bff60e6c637a0
