@@ -88,6 +88,7 @@ def feature_pixels(original,ref):
 
 def feature_score(img,samples):
     out=[]
+    stale=blank=total=0
     for idx,old,new in samples:
         if not len(old):
             out.append(None)
@@ -96,7 +97,10 @@ def feature_score(img,samples):
         eold=np.max(np.abs(observed-old),axis=1)
         enew=np.max(np.abs(observed-new),axis=1)
         out.append(round(float(np.mean(enew<eold)),5))
-    return out
+        stale+=int(np.sum(eold==0))
+        blank+=int(np.sum((observed.min(axis=1)>=250)&(old.min(axis=1)<235)&(new.min(axis=1)<235)))
+        total+=len(old)
+    return out,stale/max(1,total),blank/max(1,total)
 
 
 MODES=("full","no-provisional","no-patch","no-canonical","canonical-only")
@@ -209,8 +213,9 @@ def trial(base,browser,doc,edit,mode,out,refs,reference_root,warm=False,burst=Fa
             st=page.evaluate(STATE)
             local=region_score(im,exact,boxes)
             global_error=score(im[:len(exact)],exact,True)
+            feature,stale,blank=feature_score(im,features)
             frames.append(dict(lo=round(lo,1),hi=round(hi,1),local=local,global_error=global_error,
-                               count=len(st),old=region_score(im,before,boxes),feature=feature_score(im,features),state=st))
+                               count=len(st),old=region_score(im,before,boxes),feature=feature,stale_fraction=stale,blank_fraction=blank,state=st))
             if evidence and not captured and frames[-1]["old"]>0:
                 save_crop(im,"first-change")
                 captured=True

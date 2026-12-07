@@ -43,6 +43,13 @@ def reduce_case(r):
                apparent_local_regressions=sum(x and not y for x,y in zip(loc,loc[1:])),
                last_local_error=f[-1]["local"],last_global_error=f[-1]["global_error"],
                **r["gates"])
+    row["last_all_current_canonical"]=int(f[-1]["count"]==r["expected_pages"] and
+        all(pg["c"] and pg["r"]==r["replyRev"] for pg in f[-1]["state"]))
+    if "stale_fraction" in f[0]:
+        for k,start in (("stale_fraction",1),("blank_fraction",0)):
+            times=[0]+[frame["hi"] for frame in f]
+            values=[start]+[frame[k] for frame in f]
+            row[k+"_ms"]=round(sum((b-a)*(v+w)/2 for a,b,v,w in zip(times,times[1:],values,values[1:])),1)
     if "feature" in f[0]:
         def visible(frame):
             gain,loss=frame["feature"]

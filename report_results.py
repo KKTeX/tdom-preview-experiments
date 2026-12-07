@@ -1,0 +1,113 @@
+"""Build bilingual result tables from verified trial files without dropping failures."""
+import csv
+import gzip
+import json
+import statistics
+from pathlib import Path
+from prepare import DOCS,EDITS
+from analyse_screen import MODES
+
+ROOT=Path(__file__).resolve().parent/"results"
+NAMES={"full":"Full / 完全構成","no-provisional":"Wait for a fresh chunk / 局所画像待ち",
+       "no-patch":"Freeze patch art / パッチ抑制","no-canonical":"No canonical update / 正本なし",
+       "canonical-only":"Canonical surface / 正本のみ"}
+
+
+def read(path):
+    with (ROOT/path).open() as f:
+        return list(csv.DictReader(f))
+
+
+def med(values):
+    v=list(values)
+    return f"{statistics.median(v):,.0f}" if v else "—"
+
+
+def count(rows,key):
+    return sum(bool(r.get(key)) and not r["error"] for r in rows)
+
+
+def coverage(rows,n):
+    if len(rows)!=n or len({(r["document"],r["edit"],r["configuration"]) for r in rows})!=n:
+        raise ValueError(f"Incomplete or duplicated block: {len(rows)} / {n}")
+
+
+def main():
+    live=read("live/screen.csv");coverage(live,120)
+    paired=read("live/paired.csv")
+    supplemental={kind:read(kind+"/screen.csv") for kind in ("repeat","warm","burst","shipping")}
+    for kind,rows in supplemental.items():
+        coverage(rows,24 if kind=="shipping" else 30)
+    fig=read("presentation.csv");assert len(fig)==120
+    fragments=read("fragments.csv");assert len(fragments)==64
+    sensitivity=read("sensitivity.csv")
+    text=["# Results / 実験結果","",
+          "## Five live configurations / 実機での5構成比較","",
+          "The six documents and four edits yielded 24 matched cases per configuration. Counts are cases meeting the criterion through the last sampled screenshot. A time is reported only for an observed endpoint. See the [method and exact intervention definitions](screen-method.md).","",
+          "各構成の分母は6文書×4編集の24ケース。局所は変更領域、全体は変更領域・ページ数・全ページのタイルが観測終了まで一致したケースを数えた。時刻は実際に一致を観測できたケースだけで集計した。","",
+          "| Configuration / 構成 | Valid / 有効 | Local / 局所 | Global / 全体 | Median stable local among successes, ms / 局所到達時刻の中央値 | Paired local difference vs full, ms (pairs) / 完全構成との対応差 |",
+          "|---|---:|---:|---:|---:|---:|"]
+    for m in MODES:
+        rows=[r for r in live if r["configuration"]==m]
+        pair=next(r for r in paired if r["configuration"]==m and r["endpoint"]=="stable_local_ms")
+        text.append(f"| {NAMES[m]} | {sum(not r['error'] for r in rows)}/24 | {count(rows,'stable_local_ms')}/24 | {count(rows,'stable_global_ms')}/24 | {med(float(r['stable_local_ms']) for r in rows if not r['error'] and r['stable_local_ms'])} | {pair['paired_median_delta_ms'] or '—'} ({pair['full_and_variant_reached']}) |")
+    full=[r for r in live if r["configuration"]=="full"]
+    authority=[r for r in live if r["configuration"]=="no-canonical"]
+    strict_l=count(full,"stable_local_ms")
+    strict_g=count(full,"stable_global_ms")
+    off_g=count(authority,"stable_global_ms")
+    text+=["",f"Within the observation window, the full configuration reached stable local agreement in {strict_l}/24 cases and stable whole-document agreement in {strict_g}/24. The corresponding whole-document count with post-edit canonical compilation disabled was {off_g}/24.",
+           "",f"完全構成で終了時まで局所一致を維持したのは24ケース中{strict_l}、文書全体では{strict_g}だった。編集後の正本を止めた構成での全体一致は{off_g}/24だった。"]
+    if strict_g<24:
+        text+=["","The strict full-configuration endpoint was missed in at least one case. These measurements therefore cannot establish that the full configuration meets all three requirements throughout the tested corpus.",
+               "","完全構成自体が全ケースで厳密な全体一致に達していないため、この結果から「3段階がそろえば全条件で十分で、どれかを欠くと失敗する」とは結論できない。"]
+    text+=["","A positive paired difference means the variant reached stable agreement later than full. Medians from different sets of successful cases do not estimate a treatment effect. Latencies include capture and sampling uncertainty.","",
+           "対応差が正なら、その構成が完全構成より遅く一致に達した。同じ文書・編集で両方が一致した組だけが対応差の対象となる。条件ごとの中央値には、到達できたケースの違いも反映される。","",
+           "## Positive controls and tolerance / 正の対照と許容差","",
+           "| Configuration | Calibrated local / 局所 | Calibrated global / 全体 | Local with +1 RGB level / 許容差拡大時の局所 | Global with +1 RGB level / 同・全体 |","|---|---:|---:|---:|---:|"]
+    for m in MODES:
+        cells=[]
+        for c in ("independent controls","one RGB level added"):
+            rows=[r for r in sensitivity if r["series"]=="live" and r["configuration"]==m and r["criterion"]==c and r["calibrated"]=="1"]
+            cells.extend(f"{sum(bool(r[key]) for r in rows)}/{len(rows)}" for key in ("stable_local_ms","stable_global_ms"))
+        text.append("| "+NAMES[m]+" | "+" | ".join(cells)+" |")
+    text+=["","This sensitivity analysis was added after inspecting pilot traces. The second margin is 1/255 in the normalized region or tile mean. Cases whose old or shifted controls pass the tolerance are excluded from this table and retained in the source CSV. It cannot replace the original endpoint.","",
+           "この感度分析は予備測定後に追加した。後半2列では領域・タイルの平均誤差の許容値を1/255だけ広げた。旧版や2画素ずれまで許容するケースはこの表の分母から外し、CSVに残した。","",
+           "## Repetition, rehearsal and rapid edits / 反復・リハーサル・連続入力","",
+           "Each cell below is the number of sentinel trials reaching stable local agreement out of six. The final input is the time origin in the three-edit burst. Each follow-up series also records the first correct feature response on the changed ink pixels.","",
+           "| Configuration | First-edit repeat / 再測定 | After rehearsal / リハーサル後 | Three edits / 連続3編集 |","|---|---:|---:|---:|"]
+    for m in MODES:
+        vals=[count([r for r in supplemental[k] if r["configuration"]==m],"stable_local_ms") for k in ("repeat","warm","burst")]
+        text.append("| "+NAMES[m]+" | "+" | ".join(f"{v}/6" for v in vals)+" |")
+    text+=["","## Complementary experiments / 補足実験",""]
+    raw=[json.loads(x) for x in gzip.open(ROOT/"shipping/screen-traces.jsonl.gz","rt")]
+    wave=sum(bool((r.get("shipping") or {}).get("waveReady") and (r.get("shipping") or {}).get("gen",0)>0) for r in raw)
+    text+=[f"- With shipping enabled, the final status showed a ready post-baseline wave in {wave}/24 trials. Enabling shipping does not guarantee a page-boundary restart. [Shipping trials](shipping/screen.csv)",
+           f"- ページ再開経路を有効にした24試行中、終了時点で初期世代より新しい完了波が確認できたのは{wave}試行。再開したページ・採用世代の詳細は生ログに保存した。",
+           ""]
+    rows=read("redraw.csv")
+    for name in ("changed-line","line-plus-neighbour","neighbour-with-paragraph-validation","whole-paragraph"):
+        good=sum(r["remaining_wrong_pixels"]=="0" for r in rows if r["scope"]==name and r["placement"]=="final-origin")
+        text.append(f"- {name}: {good}/6 documents matched after repainting the opening-paragraph edit. [Drawing-scope data](redraw.csv)")
+    place=read("placement.csv")
+    new=[r for r in place if r['placement']=='reference-origin']
+    text+=["",f"Restoring the resized photograph at its new reference origin left {sum(int(r['target_region_wrong_pixels'])>0 for r in new)}/6 target rectangles incorrect, while {sum(int(r['common_page_wrong_pixels'])>0 or int(r['extra_old_pages'])>0 for r in new)}/6 documents retained other errors. 正しい位置に写真を置いても、後続の本文やページ数に差が残る。 [Placement data](placement.csv)",""]
+    for m in ("atomic-page","ready-region"):
+        rows=[r for r in fig if r["eligible"]=="1" and r["policy"]==m]
+        mixed=sum(int(r["mixed_frames"])>0 for r in rows)
+        text.append(f"- {m}: {len(rows)} eligible trials, {mixed} with an intermediate drawing callback showing one region. Median stale changed-pixel integral {med(float(r['stale_pixel_ms']) for r in rows)} pixel·ms. Final pixel failures {sum(int(r['final_wrong_pixels'])>0 for r in rows)}. [Presentation data](presentation.csv)")
+    text+=["","For the fragment benchmark, the fixed comparator is the fastest development rule with zero incorrect final pixels on all its development trials. Timings end at the computed image buffer. They exclude screen presentation. 開発ケースで全試行が正確だった固定方式のうち、平均処理時間が最短のものを比較対象とした。",""]
+    fixed=[]
+    for m in ("paragraph","line","bounded-then-validate"):
+        rows=[r for r in fragments if r["split"]=="development" and r["rule"]==m]
+        if all(int(r['wrong_pixels'])==0 for r in rows):
+            fixed.append((statistics.mean(float(r["final_buffer_ms"]) for r in rows),m))
+    best=min(fixed)[1]
+    for m in (best,"adaptive"):
+        rows=[r for r in fragments if r["split"]=="evaluation" and r["rule"]==m]
+        text.append(f"- {m}: mean final-buffer time {statistics.mean(float(r['final_buffer_ms']) for r in rows):,.0f} ms over {len(rows)} held-out observations; {sum(int(r['wrong_pixels'])>0 for r in rows)} incorrect. [Fragment trials](fragments.csv)")
+    text+=["","[Primary case data](live/screen.csv) · [Paired comparisons](live/paired.csv) · [Sample-by-sample data](live/screen-traces.jsonl.gz) · [Independent screen controls](screen-controls.csv) · [Capture and follow-up settings](followup-protocol.md) · [Environment](environment.txt)"]
+    (ROOT/"findings.md").write_text("\n".join(text)+"\n")
+
+if __name__=="__main__":
+    main()
