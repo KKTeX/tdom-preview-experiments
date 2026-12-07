@@ -53,6 +53,9 @@ def reduce_case(r):
                **r["gates"])
     row["last_all_current_canonical"]=int(f[-1]["count"]==r["expected_pages"] and
         all(pg["c"] and pg["r"]==r["replyRev"] for pg in f[-1]["state"]))
+    if r.get("burst") and "seen" in r["input_events"]:
+        shown={rev for event in r["input_events"]["seen"] for rev in event["revs"]}
+        row["intermediate_revisions_seen"]=sum(v in shown for v in range(r["initial"]+1,r["replyRev"]))
     if "stale_fraction" in f[0]:
         for k,start in (("stale_fraction",1),("blank_fraction",0)):
             times=[0]+[frame["hi"] for frame in f]

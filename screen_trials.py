@@ -188,7 +188,18 @@ def trial(base,browser,doc,edit,mode,out,refs,reference_root,warm=False,burst=Fa
             for token in alternatives[edit]:
                 peers.append({**payload,"overlays":[{"filePath":str(root/name),"text":source.replace(old,token)}]})
         page.evaluate("""async ({prefix,final})=>{
-          window.reply=null;window.acceptances=[];window.submitted=[];
+          window.reply=null;window.acceptances=[];window.submitted=[];window.seenRevisions=[];
+          if(prefix.length) {
+            let last='';
+            function observe(){
+              const revs=[...new Set([...document.querySelectorAll('#pages .page:not(.phantom)')].map(e=>
+                e.classList.contains('is-final')?Number(e.dataset.canonPresentedRev):
+                e.dataset.prov==='1'?Number(e.dataset.provRev):0).filter(Boolean))].sort((a,b)=>a-b);
+              if(revs.join()!==last){window.seenRevisions.push({at:performance.now(),revs});last=revs.join();}
+              if(!window.doneObserving)requestAnimationFrame(observe);
+            }
+            requestAnimationFrame(observe);
+          }
           const send=(p,i)=>{const at=performance.now();window.submitted.push(at);
             if(i>0) delete p.rev;
             return fetch('/edit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)})
@@ -233,7 +244,7 @@ def trial(base,browser,doc,edit,mode,out,refs,reference_root,warm=False,burst=Fa
                     expected_pages=len(exact),old_pages=len(original),boxes=boxes,local_tol=local_tol,
                     global_tol=global_tol,old_error=old_error,valid_control=threshold_ok,
                     code=reply["code"] if reply else None,replyRev=reply["data"].get("srcRev") if reply else None,
-                    input_events=page.evaluate("({issued:window.submitted,accepted:window.acceptances})"),
+                    input_events=page.evaluate("()=>{window.doneObserving=true;return {issued:window.submitted,accepted:window.acceptances,seen:window.seenRevisions}}"),
                     finalRev=status["canonical"]["rev"],shipping=status.get("shipping"),
                     timing=status.get("lastEdit"),frames=frames)
     finally:
