@@ -161,7 +161,7 @@ def main():
             text.append("| "+NAMES[m]+" | "+policy+" | "+" | ".join(map(str,a))+" |")
     text+=["","A zero count records no observed invocation of that gate. It does not establish that the corresponding backend job took zero time.",
            "作動数はその処理を観測した試行数である。経路を通らなかった場合と、経路を通ったが追加の表示待ちが生じなかった場合がある。",
-           "", "![Stable agreement by time](screen-agreement.png)"]
+           "", "![Stable agreement by time](screen-agreement.png)","","The curves use the original strict criterion and include all 24 assigned cases in each denominator. この図は当初の厳密判定を用いた累積到達率を示す。"]
     text+=["","[Primary case data](live/screen.csv) · [Paired comparisons](live/paired.csv) · [Sample-by-sample data](live/screen-traces.jsonl.gz) · [Independent screen controls](screen-controls.csv) · [Capture and follow-up settings](followup-protocol.md) · [Environment](environment.txt)"]
     if (ROOT/"host-defaults/screen.csv").exists():
         host=read("host-defaults/screen.csv");coverage(host,24)
@@ -180,6 +180,12 @@ def main():
     if (ROOT/"formula-example.png").exists():
         text+=["","## Example / 数式編集の例","","![Cropped formula edit before and after under full and no-canonical conditions](formula-example.png)","",
                "Identical page coordinates from the single-column boxed formula repetition, enlarged for comparison. The independent reference uses the edited source. Timing and revision labels are recorded in the repeat traces."]
+    headline=[]
+    for m in MODES:
+        v=[r for r in loose if r["configuration"]==m]
+        headline.append(f"{NAMES[m].split(' / ')[0]} {sum(bool(r['stable_global_ms']) for r in v)}/{len(v)}")
+    text[1:1]=["","**Whole-document result.** Under the sensitivity criterion allowing one additional RGB level of mean error, the end-of-window stable matches were "+", ".join(headline)+". The interventions establish which output paths mattered under these workloads; they do not demonstrate that every edit required all three stages.",
+                "", "**結論。** 平均画素誤差の許容幅を1階調分広げた場合、約12秒以内の全体一致について正本更新の有無で大きな違いが生じた。一方、仮表示やパッチがすべての編集で必要だという結果は得られなかった。下表では当初の厳密な基準と感度分析を併記する。"]
     (ROOT/"findings.md").write_text("\n".join(text)+"\n")
 
 if __name__=="__main__":
