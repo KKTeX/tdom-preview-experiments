@@ -37,3 +37,9 @@ From the repository root, with the reference pilot outputs available and Google 
     python3 analyse_screen.py runs/live-reproduction runs/live-reproduction/summary
 
 The screen experiment requires local authorization under the pinned engine's Mac resource instructions. Start one server at a time. The experiment caps resident checkpoints at eight and concurrent render jobs at one.
+
+## Machine load / 測定時の負荷
+
+A process-tree monitor recorded 851 samples during the latter portion of the primary series. The maximum live TeX count in the experiment tree was 11. The minimum system memory-free percentage reported by macOS was 33%. Other TeX processes were present in 851 samples. This shared-machine workload adds variability to timing differences. Execution order was randomized; the machine was not reserved exclusively for this study. [Resource observations](live/pressure.csv)
+
+主系列では外部のTeXプロセスも同じMacで動作していた。順序は無作為化したが、専有環境の性能値とは解釈できない。
