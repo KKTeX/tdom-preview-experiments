@@ -1,0 +1,16 @@
+configuration,endpoint,assigned,control_valid,reached,full_and_variant_reached,paired_median_delta_ms,paired_q1_ms,paired_q3_ms,variant_earlier,tie,variant_later
+full,first_local_ms,6,6,3,3,0,0.0,0.0,0,3,0
+full,stable_local_ms,6,6,3,3,0,0.0,0.0,0,3,0
+full,stable_global_ms,6,6,3,3,0,0.0,0.0,0,3,0
+no-provisional,first_local_ms,6,6,3,3,-5.1,-512.9,-3.3,3,0,0
+no-provisional,stable_local_ms,6,6,3,3,-5.1,-512.9,-3.3,3,0,0
+no-provisional,stable_global_ms,6,6,3,3,-5.1,-512.9,-3.3,3,0,0
+no-patch,first_local_ms,6,6,3,3,-970.2,-1186.1,-418.6,2,0,1
+no-patch,stable_local_ms,6,6,3,3,-970.2,-1186.1,-418.6,2,0,1
+no-patch,stable_global_ms,6,6,3,3,-970.2,-1186.1,-418.6,2,0,1
+no-canonical,first_local_ms,6,6,0,0,,,,0,0,0
+no-canonical,stable_local_ms,6,6,0,0,,,,0,0,0
+no-canonical,stable_global_ms,6,6,0,0,,,,0,0,0
+canonical-only,first_local_ms,6,6,3,3,-1017.8,-1171.6,-508.4,2,0,1
+canonical-only,stable_local_ms,6,6,3,3,-1017.8,-1171.6,-508.4,2,0,1
+canonical-only,stable_global_ms,6,6,3,3,-1017.8,-1171.6,-508.4,2,0,1

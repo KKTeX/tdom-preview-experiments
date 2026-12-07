@@ -111,6 +111,10 @@ def main():
         rr=[r for r in supplemental["repeat"] if r["configuration"]==m and not r["error"]]
         vals=[r["first_feature_ms"] for r in rr if r.get("first_feature_ms")]
         text.append(f"| {NAMES[m]} | {len(vals)}/6 | {med(map(float,vals))} | {med(float(r['stale_fraction_ms']) for r in rr)} | {med(float(r['blank_fraction_ms']) for r in rr)} |")
+    events=[r for r in supplemental["burst"] if not r["error"] and r.get("intermediate_revisions_seen")!=""]
+    if events:
+        seen=sum(int(r["intermediate_revisions_seen"]) for r in events)
+        text+=["",f"The observer saw {seen} of {2*len(events)} eligible intermediate revision labels during the bursts. A skipped revision is not itself a stale terminal result. 連続入力の途中版は、受理された{2*len(events)}版中{seen}版が描画フレームの観測に現れた。最終入力の収束と区別する。"]
     text+=["","## Complementary experiments / 補足実験",""]
     raw=[json.loads(x) for x in gzip.open(ROOT/"shipping/screen-traces.jsonl.gz","rt")]
     wave=sum(bool((r.get("shipping") or {}).get("waveReady") and (r.get("shipping") or {}).get("gen",0)>0) for r in raw)
@@ -177,6 +181,13 @@ def main():
         for c in json.loads((ROOT/"tail-restart.json").read_text()):
             text.append(f"- {c['document']}: unedited pixels preserved by inlining = {c.get('inlinePreservesOriginal')}; admission = {c.get('admission',{}).get('mode',c.get('error','unknown'))}; resume page = {c.get('admission',{}).get('fromPage','—')}; wave time = {c.get('waveMs','—')} ms; matching pages = {sum(c.get('pageMatches',[]))}/{c.get('expectedPages','—')}.")
         text+=["","これらは元の試験より後ろのページを直接編集する追加対照である。再開を受理したか、何ページ目から再開したか、全文組版と画素が一致したかを個別に記録した。 [Page-restart records](tail-restart.json) · [Pinned engine's positive control](page-restart-control.txt)"]
+    if (ROOT/"sequences.csv").exists():
+        seq=read("sequences.csv")
+        text+=["","## Unseen mixed edit sequences / 未使用の連続編集列",""]
+        for rule in sorted({r["rule"] for r in seq}):
+            rr=[r for r in seq if r["rule"]==rule]
+            text.append(f"- {rule}: {sum(r['wrong_pixels']=='0' for r in rr)}/{len(rr)} revisions exact; mean final buffer {statistics.mean(float(r['final_buffer_ms']) for r in rr):,.0f} ms. / 編集後の画像生成完了までの平均。")
+        text+=["","Two three-edit sequences per layout, two repeats per rule. Decisions were fixed from development data. 二つの段幅で同じ編集列を再生し、評価時には選択規則を変更していない。 [Sequence data](sequences.csv)"]
     if (ROOT/"formula-example.png").exists():
         text+=["","## Example / 数式編集の例","","![Cropped formula edit before and after under full and no-canonical conditions](formula-example.png)","",
                "Identical page coordinates from the single-column boxed formula repetition, enlarged for comparison. The independent reference uses the edited source. Timing and revision labels are recorded in the repeat traces."]
