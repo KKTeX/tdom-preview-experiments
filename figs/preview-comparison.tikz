@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\small,
+ box/.style={draw=black!65,rounded corners=2pt,align=center,inner sep=5pt},
+ flow/.style={-{Stealth[length=2mm]},thick,draw=black!70}]
+\node[box,fill=black!5] (input) at (0,0) {同じ初期文書に同じ置換を1回適用\quad 例：数式の左辺 $s\to A$};
+\node[box,text width=67mm] (trial) at (-3.75,-1.65)
+ {\textbf{各構成で編集を再生}\\完全／即描きなし／パッチなし\\正規版なし／正規版のみ};
+\node[box,text width=54mm] (ref) at (3.65,-1.65)
+ {\textbf{編集後の基準画像を準備}\\通常のLuaLaTeXで全文組版\\確定PDFを同じ倍率で描画};
+\draw[flow] (input.south) -- ++(0,-0.10) -| (trial.north);
+\draw[flow] (input.south) -- ++(0,-0.10) -| (ref.north);
+\node[box,fill=blue!5,text width=128mm] (check) at (0,-3.65)
+ {\textbf{入力受付を0 msとして、各フレームを同じページ座標で照合}};
+\draw[flow] (trial.south) -- (trial.south |- check.north);
+\draw[flow] (ref.south) -- (ref.south |- check.north);
+\foreach \x/\title/\desc in {-5/初回反映までの時間/新しい $A$ が初めて見える,0/局所の安定一致までの時間/式と周辺行が一致し続ける,5/期限内の全体一致率/全ページが一致した試行の割合}{
+\node[box,text width=44mm,inner sep=3pt] (metric) at (\x,-5.05) {\textbf{\title}\\{\footnotesize \desc}};
+\draw[flow] (metric.north |- check.south) -- (metric.north);}
+\end{tikzpicture}
