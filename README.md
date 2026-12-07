@@ -2,6 +2,7 @@
 
 即描き（仮表示）、パッチ（局所組版結果の差し替え）、正規版（全文を組版した確定表示）の寄与を、同じ編集を再生する除去実験で調べる。
 
+- [実験結果と考察 / Results in English and Japanese](results/findings.md)
 - [実験計画](PLAN.md)
 - [英文LaTeX試験文書と共有素材](fixtures/)
 - [編集ケース生成・基準PDF作成スクリプト](prepare.py)
@@ -39,12 +40,15 @@ uv run --script placement.py runs/reference-pilot-dec07 runs/placement.csv
 uv run --script screen_trials.py runs/live
 python3 analyse_screen.py runs/live runs/live-summary
 uv run --script screen_trials.py runs/shipping --mode full --shipping
+uv run --script screen_trials.py runs/host-defaults --mode full --host-defaults
 uv run --script screen_trials.py runs/repeat --sentinels --seed 20261209
 uv run --script screen_trials.py runs/warm --sentinels --warm --seed 20261210
 uv run --script screen_trials.py runs/burst --sentinels --burst --seed 20261211
 uv run --script screen_controls.py runs/reference-pilot-dec07 runs/controls
 uv run --script presentation.py runs/reference-pilot-dec07 runs/presentation
 uv run --script fragment_trials.py runs/fragments
+uv run --script mixed_sequences.py runs/fragments/fragments.csv runs/sequences
+TDOM_MAX_CHECKPOINTS=8 node tail_restart.mjs runs/tail-restart
 ```
 
 For the four intentionally smaller live blocks, use `analyse_screen.py --partial` with the appropriate input and output directory. The full series requires all 120 distinct assignments. A timeout is retained as an unreached endpoint. A failed request or setup remains a failed assigned trial.
