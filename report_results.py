@@ -79,6 +79,13 @@ def main():
     for m in MODES:
         vals=[count([r for r in supplemental[k] if r["configuration"]==m],"stable_local_ms") for k in ("repeat","warm","burst")]
         text.append("| "+NAMES[m]+" | "+" | ".join(f"{v}/6" for v in vals)+" |")
+    text+=["","The following medians characterize first visible correct feature response on single-edit sentinel repeats. The two following columns give median time-integrated stale and blank fractions over changed high-contrast pixels (ms). These outcomes are distinct from stable agreement over the entire region.",
+           "", "次の表は単発編集の追試で新しいインクが確認できた最初の時刻と、強いコントラスト変化が生じた画素での旧版残存・空白の時間積分を示す。領域全体の安定一致は別に評価した。",
+           "","| Configuration | Feature observed / 6 | Median response, ms | Stale fraction × ms | Blank fraction × ms |","|---|---:|---:|---:|---:|"]
+    for m in MODES:
+        rr=[r for r in supplemental["repeat"] if r["configuration"]==m and not r["error"]]
+        vals=[r["first_feature_ms"] for r in rr if r.get("first_feature_ms")]
+        text.append(f"| {NAMES[m]} | {len(vals)}/6 | {med(map(float,vals))} | {med(float(r['stale_fraction_ms']) for r in rr)} | {med(float(r['blank_fraction_ms']) for r in rr)} |")
     text+=["","## Complementary experiments / 補足実験",""]
     raw=[json.loads(x) for x in gzip.open(ROOT/"shipping/screen-traces.jsonl.gz","rt")]
     wave=sum(bool((r.get("shipping") or {}).get("waveReady") and (r.get("shipping") or {}).get("gen",0)>0) for r in raw)
@@ -89,6 +96,9 @@ def main():
     for name in ("changed-line","line-plus-neighbour","neighbour-with-paragraph-validation","whole-paragraph"):
         good=sum(r["remaining_wrong_pixels"]=="0" for r in rows if r["scope"]==name and r["placement"]=="final-origin")
         text.append(f"- {name}: {good}/6 documents matched after repainting the opening-paragraph edit. [Drawing-scope data](redraw.csv)")
+    outcome={scope:sum(r["remaining_wrong_pixels"]=="0" for r in rows if r["scope"]==scope and r["placement"]=="final-origin")
+             for scope in ("changed-line","line-plus-neighbour","whole-paragraph")}
+    text.append(f"変更行だけを描き直して文書全体が一致したのは{outcome['changed-line']}/6文書、周辺1行を含めると{outcome['line-plus-neighbour']}/6、段落全体では{outcome['whole-paragraph']}/6だった。")
     place=read("placement.csv")
     new=[r for r in place if r['placement']=='reference-origin']
     text+=["",f"Restoring the resized photograph at its new reference origin left {sum(int(r['target_region_wrong_pixels'])>0 for r in new)}/6 target rectangles incorrect, while {sum(int(r['common_page_wrong_pixels'])>0 or int(r['extra_old_pages'])>0 for r in new)}/6 documents retained other errors. 正しい位置に写真を置いても、後続の本文やページ数に差が残る。 [Placement data](placement.csv)",""]
@@ -96,6 +106,8 @@ def main():
         rows=[r for r in fig if r["eligible"]=="1" and r["policy"]==m]
         mixed=sum(int(r["mixed_frames"])>0 for r in rows)
         text.append(f"- {m}: {len(rows)} eligible trials, {mixed} with an intermediate drawing callback showing one region. Median stale changed-pixel integral {med(float(r['stale_pixel_ms']) for r in rows)} pixel·ms. Final pixel failures {sum(int(r['final_wrong_pixels'])>0 for r in rows)}. [Presentation data](presentation.csv)")
+    eligible=sum(r["eligible"]=="1" for r in fig)//10
+    text+=["",f"数式と図または本文を同時に編集した12組中、2領域を独立に表示しても正本を再現できたのは{eligible}組だった。領域が重なる場合も結果に含め、単独での早期提示を適用しなかった。"]
     text+=["","For the fragment benchmark, the fixed comparator is the fastest development rule with zero incorrect final pixels on all its development trials. Timings end at the computed image buffer. They exclude screen presentation. 開発ケースで全試行が正確だった固定方式のうち、平均処理時間が最短のものを比較対象とした。",""]
     fixed=[]
     for m in ("paragraph","line","bounded-then-validate"):
@@ -106,6 +118,25 @@ def main():
     for m in (best,"adaptive"):
         rows=[r for r in fragments if r["split"]=="evaluation" and r["rule"]==m]
         text.append(f"- {m}: mean final-buffer time {statistics.mean(float(r['final_buffer_ms']) for r in rows):,.0f} ms over {len(rows)} held-out observations; {sum(int(r['wrong_pixels'])>0 for r in rows)} incorrect. [Fragment trials](fragments.csv)")
+    counts={}
+    for m in MODES:
+        bypolicy={}
+        for r in live:
+            if r["configuration"]==m and r.get("policy"):
+                a=bypolicy.setdefault(r["policy"],[0,0,0,0])
+                a[0]+=1
+                for j,k in enumerate(("held","admitted","frozen"),1):
+                    a[j]+=int(int(r.get(k) or 0)>0)
+        counts[m]=bypolicy
+    text+=["","## Which gate ran? / 実際に作動した条件","",
+           "| Configuration | Native policy | Trials | Held for new art | Admitted updated page | Substituted prior art |",
+           "|---|---|---:|---:|---:|---:|"]
+    for m in ("no-provisional","no-patch"):
+        for policy,a in counts[m].items():
+            text.append("| "+NAMES[m]+" | "+policy+" | "+" | ".join(map(str,a))+" |")
+    text+=["","A zero count records no observed invocation of that gate. It does not establish that the corresponding backend job took zero time.",
+           "作動数はその処理を観測した試行数である。経路を通らなかった場合と、経路を通ったが追加の表示待ちが生じなかった場合がある。",
+           "", "![Stable agreement by time](screen-agreement.png)"]
     text+=["","[Primary case data](live/screen.csv) · [Paired comparisons](live/paired.csv) · [Sample-by-sample data](live/screen-traces.jsonl.gz) · [Independent screen controls](screen-controls.csv) · [Capture and follow-up settings](followup-protocol.md) · [Environment](environment.txt)"]
     (ROOT/"findings.md").write_text("\n".join(text)+"\n")
 
