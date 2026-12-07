@@ -87,7 +87,7 @@ def main():
         for r in records:
             f.write(json.dumps(r,separators=(",",":"))+"\n")
     with (a.output/"paired.csv").open("w",newline="") as s:
-        names=["configuration","endpoint","assigned","control_valid","reached","full_and_variant_reached","paired_median_delta_ms"]
+        names=["configuration","endpoint","assigned","control_valid","reached","full_and_variant_reached","paired_median_delta_ms","paired_q1_ms","paired_q3_ms","variant_earlier","tie","variant_later"]
         w=csv.writer(s,lineterminator="\n");w.writerow(names)
         by_key={(r["configuration"],r["document"],r["edit"]):r for r in rows}
         for m in MODES:
@@ -100,7 +100,11 @@ def main():
                     base=by_key.get(("full",r["document"],r["edit"]))
                     if base and not base["error"] and base[end]!="":
                         diffs.append(r[end]-base[end])
-                w.writerow([m,end,len(assigned),len(valid),len(ok),len(diffs),round(statistics.median(diffs),1) if diffs else ""])
+                quartiles=statistics.quantiles(diffs,n=4,method="inclusive") if len(diffs)>1 else []
+                w.writerow([m,end,len(assigned),len(valid),len(ok),len(diffs),
+                            round(statistics.median(diffs),1) if diffs else "",
+                            round(quartiles[0],1) if quartiles else "",round(quartiles[2],1) if quartiles else "",
+                            sum(x<0 for x in diffs),sum(x==0 for x in diffs),sum(x>0 for x in diffs)])
 
 if __name__=="__main__":
     main()
