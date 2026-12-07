@@ -1,0 +1,469 @@
+series,document,edit,configuration,criterion,calibrated,stable_local_ms,stable_global_ms
+live,1col_boxed,figure,canonical-only,independent controls,1,4655.2,
+live,1col_boxed,figure,canonical-only,one RGB level added,1,4655.2,4655.2
+live,1col_boxed,figure,full,independent controls,1,3170,3170
+live,1col_boxed,figure,full,one RGB level added,1,3170,3170
+live,1col_boxed,figure,no-canonical,independent controls,1,,
+live,1col_boxed,figure,no-canonical,one RGB level added,1,,
+live,1col_boxed,figure,no-patch,independent controls,1,8027.4,
+live,1col_boxed,figure,no-patch,one RGB level added,1,8027.4,8027.4
+live,1col_boxed,figure,no-provisional,independent controls,1,4474.7,4474.7
+live,1col_boxed,figure,no-provisional,one RGB level added,1,4474.7,4474.7
+live,1col_boxed,formula,canonical-only,independent controls,1,3990.4,3990.4
+live,1col_boxed,formula,canonical-only,one RGB level added,1,3990.4,3990.4
+live,1col_boxed,formula,full,independent controls,1,3791,3791
+live,1col_boxed,formula,full,one RGB level added,1,3791,3791
+live,1col_boxed,formula,no-canonical,independent controls,1,,
+live,1col_boxed,formula,no-canonical,one RGB level added,1,,
+live,1col_boxed,formula,no-patch,independent controls,1,6128,6128
+live,1col_boxed,formula,no-patch,one RGB level added,1,6128,6128
+live,1col_boxed,formula,no-provisional,independent controls,1,4402.6,4402.6
+live,1col_boxed,formula,no-provisional,one RGB level added,1,4402.6,4402.6
+live,1col_boxed,layout,canonical-only,independent controls,1,3818.9,3818.9
+live,1col_boxed,layout,canonical-only,one RGB level added,1,3818.9,3818.9
+live,1col_boxed,layout,full,independent controls,1,8409.7,8409.7
+live,1col_boxed,layout,full,one RGB level added,1,8409.7,8409.7
+live,1col_boxed,layout,no-canonical,independent controls,1,,
+live,1col_boxed,layout,no-canonical,one RGB level added,1,,
+live,1col_boxed,layout,no-patch,independent controls,1,5086.7,5086.7
+live,1col_boxed,layout,no-patch,one RGB level added,1,5086.7,5086.7
+live,1col_boxed,layout,no-provisional,independent controls,1,5698,5698
+live,1col_boxed,layout,no-provisional,one RGB level added,1,5698,5698
+live,1col_boxed,text,canonical-only,independent controls,0,3144.4,3144.4
+live,1col_boxed,text,canonical-only,one RGB level added,1,3144.4,3144.4
+live,1col_boxed,text,full,independent controls,0,4453,4453
+live,1col_boxed,text,full,one RGB level added,1,4453,4453
+live,1col_boxed,text,no-canonical,independent controls,0,,
+live,1col_boxed,text,no-canonical,one RGB level added,1,,
+live,1col_boxed,text,no-patch,independent controls,0,5579.4,5579.4
+live,1col_boxed,text,no-patch,one RGB level added,1,5579.4,5579.4
+live,1col_boxed,text,no-provisional,independent controls,0,11043.7,11043.7
+live,1col_boxed,text,no-provisional,one RGB level added,1,11043.7,11043.7
+live,1col_plain,figure,canonical-only,independent controls,0,4159.1,4159.1
+live,1col_plain,figure,canonical-only,one RGB level added,1,4159.1,4159.1
+live,1col_plain,figure,full,independent controls,0,5728.7,5728.7
+live,1col_plain,figure,full,one RGB level added,1,5728.7,5728.7
+live,1col_plain,figure,no-canonical,independent controls,0,,
+live,1col_plain,figure,no-canonical,one RGB level added,1,,
+live,1col_plain,figure,no-patch,independent controls,0,3733.3,3733.3
+live,1col_plain,figure,no-patch,one RGB level added,1,3733.3,3733.3
+live,1col_plain,figure,no-provisional,independent controls,0,4266.3,4266.3
+live,1col_plain,figure,no-provisional,one RGB level added,1,4266.3,4266.3
+live,1col_plain,formula,canonical-only,independent controls,1,4090.6,4090.6
+live,1col_plain,formula,canonical-only,one RGB level added,1,4090.6,4090.6
+live,1col_plain,formula,full,independent controls,1,6819.8,6819.8
+live,1col_plain,formula,full,one RGB level added,1,638.3,6819.8
+live,1col_plain,formula,no-canonical,independent controls,1,,
+live,1col_plain,formula,no-canonical,one RGB level added,1,648.1,
+live,1col_plain,formula,no-patch,independent controls,1,6284.8,6284.8
+live,1col_plain,formula,no-patch,one RGB level added,1,6284.8,6284.8
+live,1col_plain,formula,no-provisional,independent controls,1,3129.9,3129.9
+live,1col_plain,formula,no-provisional,one RGB level added,1,541.3,3129.9
+live,1col_plain,layout,canonical-only,independent controls,0,3689.7,3689.7
+live,1col_plain,layout,canonical-only,one RGB level added,1,3689.7,3689.7
+live,1col_plain,layout,full,independent controls,0,8247.5,8247.5
+live,1col_plain,layout,full,one RGB level added,1,8247.5,8247.5
+live,1col_plain,layout,no-canonical,independent controls,0,,
+live,1col_plain,layout,no-canonical,one RGB level added,1,,
+live,1col_plain,layout,no-patch,independent controls,0,4598.8,4598.8
+live,1col_plain,layout,no-patch,one RGB level added,1,4598.8,4598.8
+live,1col_plain,layout,no-provisional,independent controls,0,7486.4,7486.4
+live,1col_plain,layout,no-provisional,one RGB level added,1,7486.4,7486.4
+live,1col_plain,text,canonical-only,independent controls,0,3892,3892
+live,1col_plain,text,canonical-only,one RGB level added,1,3892,3892
+live,1col_plain,text,full,independent controls,0,7704.8,7704.8
+live,1col_plain,text,full,one RGB level added,1,7704.8,7704.8
+live,1col_plain,text,no-canonical,independent controls,0,,
+live,1col_plain,text,no-canonical,one RGB level added,1,,
+live,1col_plain,text,no-patch,independent controls,0,4312.7,4312.7
+live,1col_plain,text,no-patch,one RGB level added,1,4312.7,4312.7
+live,1col_plain,text,no-provisional,independent controls,0,3157.2,3157.2
+live,1col_plain,text,no-provisional,one RGB level added,1,3157.2,3157.2
+live,2col_boxed,figure,canonical-only,independent controls,1,2794.4,2794.4
+live,2col_boxed,figure,canonical-only,one RGB level added,1,2794.4,2794.4
+live,2col_boxed,figure,full,independent controls,1,4595.3,4595.3
+live,2col_boxed,figure,full,one RGB level added,1,4595.3,4595.3
+live,2col_boxed,figure,no-canonical,independent controls,1,,
+live,2col_boxed,figure,no-canonical,one RGB level added,1,,
+live,2col_boxed,figure,no-patch,independent controls,1,3280.5,3280.5
+live,2col_boxed,figure,no-patch,one RGB level added,1,3280.5,3280.5
+live,2col_boxed,figure,no-provisional,independent controls,1,4212.1,4212.1
+live,2col_boxed,figure,no-provisional,one RGB level added,1,4212.1,4212.1
+live,2col_boxed,formula,canonical-only,independent controls,0,4231.5,4231.5
+live,2col_boxed,formula,canonical-only,one RGB level added,1,4231.5,4231.5
+live,2col_boxed,formula,full,independent controls,0,5142.7,5142.7
+live,2col_boxed,formula,full,one RGB level added,1,5142.7,5142.7
+live,2col_boxed,formula,no-canonical,independent controls,0,,
+live,2col_boxed,formula,no-canonical,one RGB level added,1,,
+live,2col_boxed,formula,no-patch,independent controls,0,3400.4,3400.4
+live,2col_boxed,formula,no-patch,one RGB level added,1,3400.4,3400.4
+live,2col_boxed,formula,no-provisional,independent controls,0,5221.1,5221.1
+live,2col_boxed,formula,no-provisional,one RGB level added,1,5221.1,5221.1
+live,2col_boxed,layout,canonical-only,independent controls,1,8443.9,8443.9
+live,2col_boxed,layout,canonical-only,one RGB level added,1,8443.9,8443.9
+live,2col_boxed,layout,full,independent controls,1,4060.5,4060.5
+live,2col_boxed,layout,full,one RGB level added,1,4060.5,4060.5
+live,2col_boxed,layout,no-canonical,independent controls,1,,
+live,2col_boxed,layout,no-canonical,one RGB level added,1,,
+live,2col_boxed,layout,no-patch,independent controls,1,4672.3,4672.3
+live,2col_boxed,layout,no-patch,one RGB level added,1,4672.3,4672.3
+live,2col_boxed,layout,no-provisional,independent controls,1,4103.3,4103.3
+live,2col_boxed,layout,no-provisional,one RGB level added,1,4103.3,4103.3
+live,2col_boxed,text,canonical-only,independent controls,1,4454.4,4454.4
+live,2col_boxed,text,canonical-only,one RGB level added,1,4454.4,4454.4
+live,2col_boxed,text,full,independent controls,1,3310.5,3310.5
+live,2col_boxed,text,full,one RGB level added,1,3310.5,3310.5
+live,2col_boxed,text,no-canonical,independent controls,1,,
+live,2col_boxed,text,no-canonical,one RGB level added,1,,
+live,2col_boxed,text,no-patch,independent controls,1,3362.7,3362.7
+live,2col_boxed,text,no-patch,one RGB level added,1,3362.7,3362.7
+live,2col_boxed,text,no-provisional,independent controls,1,4471.3,4471.3
+live,2col_boxed,text,no-provisional,one RGB level added,1,4471.3,4471.3
+live,2col_plain,figure,canonical-only,independent controls,1,6733.7,6733.7
+live,2col_plain,figure,canonical-only,one RGB level added,1,6733.7,6733.7
+live,2col_plain,figure,full,independent controls,1,5527.4,5527.4
+live,2col_plain,figure,full,one RGB level added,1,5527.4,5527.4
+live,2col_plain,figure,no-canonical,independent controls,1,,
+live,2col_plain,figure,no-canonical,one RGB level added,1,,
+live,2col_plain,figure,no-patch,independent controls,1,3800.6,3800.6
+live,2col_plain,figure,no-patch,one RGB level added,1,3800.6,3800.6
+live,2col_plain,figure,no-provisional,independent controls,1,4665.9,4665.9
+live,2col_plain,figure,no-provisional,one RGB level added,1,4665.9,4665.9
+live,2col_plain,formula,canonical-only,independent controls,0,4700.9,4700.9
+live,2col_plain,formula,canonical-only,one RGB level added,1,4700.9,4700.9
+live,2col_plain,formula,full,independent controls,0,4000.7,4000.7
+live,2col_plain,formula,full,one RGB level added,1,4000.7,4000.7
+live,2col_plain,formula,no-canonical,independent controls,0,,
+live,2col_plain,formula,no-canonical,one RGB level added,1,,
+live,2col_plain,formula,no-patch,independent controls,0,4449,4449
+live,2col_plain,formula,no-patch,one RGB level added,1,4449,4449
+live,2col_plain,formula,no-provisional,independent controls,0,4577.7,4577.7
+live,2col_plain,formula,no-provisional,one RGB level added,1,4577.7,4577.7
+live,2col_plain,layout,canonical-only,independent controls,1,7029.1,7029.1
+live,2col_plain,layout,canonical-only,one RGB level added,1,7029.1,7029.1
+live,2col_plain,layout,full,independent controls,1,5027.9,5027.9
+live,2col_plain,layout,full,one RGB level added,1,5027.9,5027.9
+live,2col_plain,layout,no-canonical,independent controls,1,,
+live,2col_plain,layout,no-canonical,one RGB level added,1,,
+live,2col_plain,layout,no-patch,independent controls,1,6636.6,6636.6
+live,2col_plain,layout,no-patch,one RGB level added,1,6636.6,6636.6
+live,2col_plain,layout,no-provisional,independent controls,1,5573.1,5573.1
+live,2col_plain,layout,no-provisional,one RGB level added,1,5573.1,5573.1
+live,2col_plain,text,canonical-only,independent controls,0,6847.7,6847.7
+live,2col_plain,text,canonical-only,one RGB level added,1,6847.7,6847.7
+live,2col_plain,text,full,independent controls,0,3232.8,3232.8
+live,2col_plain,text,full,one RGB level added,1,3232.8,3232.8
+live,2col_plain,text,no-canonical,independent controls,0,,
+live,2col_plain,text,no-canonical,one RGB level added,1,,
+live,2col_plain,text,no-patch,independent controls,0,2784.9,2784.9
+live,2col_plain,text,no-patch,one RGB level added,1,2784.9,2784.9
+live,2col_plain,text,no-provisional,independent controls,0,4524.6,4524.6
+live,2col_plain,text,no-provisional,one RGB level added,1,4524.6,4524.6
+live,mixed_boxed,figure,canonical-only,independent controls,1,3534.8,3534.8
+live,mixed_boxed,figure,canonical-only,one RGB level added,1,3534.8,3534.8
+live,mixed_boxed,figure,full,independent controls,1,7211.8,7211.8
+live,mixed_boxed,figure,full,one RGB level added,1,7211.8,7211.8
+live,mixed_boxed,figure,no-canonical,independent controls,1,,
+live,mixed_boxed,figure,no-canonical,one RGB level added,1,,
+live,mixed_boxed,figure,no-patch,independent controls,1,5478.2,5478.2
+live,mixed_boxed,figure,no-patch,one RGB level added,1,5478.2,5478.2
+live,mixed_boxed,figure,no-provisional,independent controls,1,6878.8,6878.8
+live,mixed_boxed,figure,no-provisional,one RGB level added,1,6878.8,6878.8
+live,mixed_boxed,formula,canonical-only,independent controls,1,3662.1,3662.1
+live,mixed_boxed,formula,canonical-only,one RGB level added,1,3662.1,3662.1
+live,mixed_boxed,formula,full,independent controls,1,3922,3922
+live,mixed_boxed,formula,full,one RGB level added,1,3922,3922
+live,mixed_boxed,formula,no-canonical,independent controls,1,,
+live,mixed_boxed,formula,no-canonical,one RGB level added,1,,
+live,mixed_boxed,formula,no-patch,independent controls,1,4704.2,4704.2
+live,mixed_boxed,formula,no-patch,one RGB level added,1,4704.2,4704.2
+live,mixed_boxed,formula,no-provisional,independent controls,1,5358.1,5358.1
+live,mixed_boxed,formula,no-provisional,one RGB level added,1,5358.1,5358.1
+live,mixed_boxed,layout,canonical-only,independent controls,1,7569.3,7569.3
+live,mixed_boxed,layout,canonical-only,one RGB level added,1,7569.3,7569.3
+live,mixed_boxed,layout,full,independent controls,1,6013.6,6013.6
+live,mixed_boxed,layout,full,one RGB level added,1,6013.6,6013.6
+live,mixed_boxed,layout,no-canonical,independent controls,1,,
+live,mixed_boxed,layout,no-canonical,one RGB level added,1,,
+live,mixed_boxed,layout,no-patch,independent controls,1,8625.9,8625.9
+live,mixed_boxed,layout,no-patch,one RGB level added,1,8625.9,8625.9
+live,mixed_boxed,layout,no-provisional,independent controls,1,5695.6,5695.6
+live,mixed_boxed,layout,no-provisional,one RGB level added,1,5695.6,5695.6
+live,mixed_boxed,text,canonical-only,independent controls,0,4991.2,4991.2
+live,mixed_boxed,text,canonical-only,one RGB level added,1,4991.2,4991.2
+live,mixed_boxed,text,full,independent controls,0,,
+live,mixed_boxed,text,full,one RGB level added,1,10884,10884
+live,mixed_boxed,text,no-canonical,independent controls,0,,
+live,mixed_boxed,text,no-canonical,one RGB level added,1,,
+live,mixed_boxed,text,no-patch,independent controls,0,4274.8,4274.8
+live,mixed_boxed,text,no-patch,one RGB level added,1,4274.8,4274.8
+live,mixed_boxed,text,no-provisional,independent controls,0,3870.1,3870.1
+live,mixed_boxed,text,no-provisional,one RGB level added,1,3870.1,3870.1
+live,mixed_plain,figure,canonical-only,independent controls,1,3700,3700
+live,mixed_plain,figure,canonical-only,one RGB level added,1,3700,3700
+live,mixed_plain,figure,full,independent controls,1,5710.6,5710.6
+live,mixed_plain,figure,full,one RGB level added,1,5710.6,5710.6
+live,mixed_plain,figure,no-canonical,independent controls,1,,
+live,mixed_plain,figure,no-canonical,one RGB level added,1,,
+live,mixed_plain,figure,no-patch,independent controls,1,4595.9,4595.9
+live,mixed_plain,figure,no-patch,one RGB level added,1,4595.9,4595.9
+live,mixed_plain,figure,no-provisional,independent controls,1,5322.9,5322.9
+live,mixed_plain,figure,no-provisional,one RGB level added,1,5322.9,5322.9
+live,mixed_plain,formula,canonical-only,independent controls,1,3088.7,3088.7
+live,mixed_plain,formula,canonical-only,one RGB level added,1,3088.7,3088.7
+live,mixed_plain,formula,full,independent controls,1,5394.3,5394.3
+live,mixed_plain,formula,full,one RGB level added,1,5394.3,5394.3
+live,mixed_plain,formula,no-canonical,independent controls,1,,
+live,mixed_plain,formula,no-canonical,one RGB level added,1,,
+live,mixed_plain,formula,no-patch,independent controls,1,3845.2,3845.2
+live,mixed_plain,formula,no-patch,one RGB level added,1,3845.2,3845.2
+live,mixed_plain,formula,no-provisional,independent controls,1,4244.7,4244.7
+live,mixed_plain,formula,no-provisional,one RGB level added,1,4244.7,4244.7
+live,mixed_plain,layout,canonical-only,independent controls,1,5268.9,5268.9
+live,mixed_plain,layout,canonical-only,one RGB level added,1,5268.9,5268.9
+live,mixed_plain,layout,full,independent controls,1,3796.4,3796.4
+live,mixed_plain,layout,full,one RGB level added,1,3796.4,3796.4
+live,mixed_plain,layout,no-canonical,independent controls,1,,
+live,mixed_plain,layout,no-canonical,one RGB level added,1,,
+live,mixed_plain,layout,no-patch,independent controls,1,4407.5,4407.5
+live,mixed_plain,layout,no-patch,one RGB level added,1,4407.5,4407.5
+live,mixed_plain,layout,no-provisional,independent controls,1,5234.9,5234.9
+live,mixed_plain,layout,no-provisional,one RGB level added,1,5234.9,5234.9
+live,mixed_plain,text,canonical-only,independent controls,1,3837.3,3837.3
+live,mixed_plain,text,canonical-only,one RGB level added,1,3837.3,3837.3
+live,mixed_plain,text,full,independent controls,1,2611.7,2611.7
+live,mixed_plain,text,full,one RGB level added,1,2611.7,2611.7
+live,mixed_plain,text,no-canonical,independent controls,1,,
+live,mixed_plain,text,no-canonical,one RGB level added,1,,
+live,mixed_plain,text,no-patch,independent controls,1,4103.7,4103.7
+live,mixed_plain,text,no-patch,one RGB level added,1,4103.7,4103.7
+live,mixed_plain,text,no-provisional,independent controls,1,9204.5,9204.5
+live,mixed_plain,text,no-provisional,one RGB level added,1,9204.5,9204.5
+repeat,1col_boxed,formula,canonical-only,independent controls,1,3687.9,3687.9
+repeat,1col_boxed,formula,canonical-only,one RGB level added,1,3687.9,3687.9
+repeat,1col_boxed,formula,full,independent controls,1,3027.5,3027.5
+repeat,1col_boxed,formula,full,one RGB level added,1,3027.5,3027.5
+repeat,1col_boxed,formula,no-canonical,independent controls,1,,
+repeat,1col_boxed,formula,no-canonical,one RGB level added,1,,
+repeat,1col_boxed,formula,no-patch,independent controls,1,2756,2756
+repeat,1col_boxed,formula,no-patch,one RGB level added,1,2756,2756
+repeat,1col_boxed,formula,no-provisional,independent controls,1,4731.5,
+repeat,1col_boxed,formula,no-provisional,one RGB level added,1,4731.5,4731.5
+repeat,1col_plain,text,canonical-only,independent controls,0,1658.8,1658.8
+repeat,1col_plain,text,canonical-only,one RGB level added,1,1658.8,1658.8
+repeat,1col_plain,text,full,independent controls,0,9871.7,9871.7
+repeat,1col_plain,text,full,one RGB level added,1,9871.7,9871.7
+repeat,1col_plain,text,no-canonical,independent controls,0,,
+repeat,1col_plain,text,no-canonical,one RGB level added,1,,
+repeat,1col_plain,text,no-patch,independent controls,0,2437.6,2437.6
+repeat,1col_plain,text,no-patch,one RGB level added,1,2437.6,2437.6
+repeat,1col_plain,text,no-provisional,independent controls,0,2337.6,2337.6
+repeat,1col_plain,text,no-provisional,one RGB level added,1,2337.6,2337.6
+repeat,2col_boxed,formula,canonical-only,independent controls,0,4959.3,4959.3
+repeat,2col_boxed,formula,canonical-only,one RGB level added,1,4959.3,4959.3
+repeat,2col_boxed,formula,full,independent controls,0,2755.8,2755.8
+repeat,2col_boxed,formula,full,one RGB level added,1,2755.8,2755.8
+repeat,2col_boxed,formula,no-canonical,independent controls,0,,
+repeat,2col_boxed,formula,no-canonical,one RGB level added,1,,
+repeat,2col_boxed,formula,no-patch,independent controls,0,3108.6,3108.6
+repeat,2col_boxed,formula,no-patch,one RGB level added,1,3108.6,3108.6
+repeat,2col_boxed,formula,no-provisional,independent controls,0,2047.4,2047.4
+repeat,2col_boxed,formula,no-provisional,one RGB level added,1,2047.4,2047.4
+repeat,2col_plain,layout,canonical-only,independent controls,1,4239.7,4239.7
+repeat,2col_plain,layout,canonical-only,one RGB level added,1,4239.7,4239.7
+repeat,2col_plain,layout,full,independent controls,1,7098.4,7098.4
+repeat,2col_plain,layout,full,one RGB level added,1,7098.4,7098.4
+repeat,2col_plain,layout,no-canonical,independent controls,1,,
+repeat,2col_plain,layout,no-canonical,one RGB level added,1,,
+repeat,2col_plain,layout,no-patch,independent controls,1,6238.2,6238.2
+repeat,2col_plain,layout,no-patch,one RGB level added,1,6238.2,6238.2
+repeat,2col_plain,layout,no-provisional,independent controls,1,7034.7,7034.7
+repeat,2col_plain,layout,no-provisional,one RGB level added,1,7034.7,7034.7
+repeat,mixed_boxed,layout,canonical-only,independent controls,1,5535.5,5535.5
+repeat,mixed_boxed,layout,canonical-only,one RGB level added,1,5535.5,5535.5
+repeat,mixed_boxed,layout,full,independent controls,1,6486.6,6486.6
+repeat,mixed_boxed,layout,full,one RGB level added,1,6486.6,6486.6
+repeat,mixed_boxed,layout,no-canonical,independent controls,1,,
+repeat,mixed_boxed,layout,no-canonical,one RGB level added,1,,
+repeat,mixed_boxed,layout,no-patch,independent controls,1,6519,6519
+repeat,mixed_boxed,layout,no-patch,one RGB level added,1,6519,6519
+repeat,mixed_boxed,layout,no-provisional,independent controls,1,5429.1,5429.1
+repeat,mixed_boxed,layout,no-provisional,one RGB level added,1,5429.1,5429.1
+repeat,mixed_plain,figure,canonical-only,independent controls,1,6056.7,6056.7
+repeat,mixed_plain,figure,canonical-only,one RGB level added,1,6056.7,6056.7
+repeat,mixed_plain,figure,full,independent controls,1,2772,2772
+repeat,mixed_plain,figure,full,one RGB level added,1,2772,2772
+repeat,mixed_plain,figure,no-canonical,independent controls,1,,
+repeat,mixed_plain,figure,no-canonical,one RGB level added,1,,
+repeat,mixed_plain,figure,no-patch,independent controls,1,3016.3,3016.3
+repeat,mixed_plain,figure,no-patch,one RGB level added,1,3016.3,3016.3
+repeat,mixed_plain,figure,no-provisional,independent controls,1,2715,2715
+repeat,mixed_plain,figure,no-provisional,one RGB level added,1,2715,2715
+warm,1col_boxed,formula,canonical-only,independent controls,1,239.5,239.5
+warm,1col_boxed,formula,canonical-only,one RGB level added,1,239.5,239.5
+warm,1col_boxed,formula,full,independent controls,1,239.7,239.7
+warm,1col_boxed,formula,full,one RGB level added,1,239.7,239.7
+warm,1col_boxed,formula,no-canonical,independent controls,1,,
+warm,1col_boxed,formula,no-canonical,one RGB level added,1,,
+warm,1col_boxed,formula,no-patch,independent controls,1,485.1,485.1
+warm,1col_boxed,formula,no-patch,one RGB level added,1,485.1,485.1
+warm,1col_boxed,formula,no-provisional,independent controls,1,223.9,223.9
+warm,1col_boxed,formula,no-provisional,one RGB level added,1,223.9,223.9
+warm,1col_plain,text,canonical-only,independent controls,0,267.4,267.4
+warm,1col_plain,text,canonical-only,one RGB level added,1,267.4,267.4
+warm,1col_plain,text,full,independent controls,0,266.5,266.5
+warm,1col_plain,text,full,one RGB level added,1,266.5,266.5
+warm,1col_plain,text,no-canonical,independent controls,0,,
+warm,1col_plain,text,no-canonical,one RGB level added,1,,
+warm,1col_plain,text,no-patch,independent controls,0,248.8,248.8
+warm,1col_plain,text,no-patch,one RGB level added,1,248.8,248.8
+warm,1col_plain,text,no-provisional,independent controls,0,331.4,331.4
+warm,1col_plain,text,no-provisional,one RGB level added,1,331.4,331.4
+warm,2col_boxed,formula,canonical-only,independent controls,0,220.7,220.7
+warm,2col_boxed,formula,canonical-only,one RGB level added,1,220.7,220.7
+warm,2col_boxed,formula,full,independent controls,0,257.4,257.4
+warm,2col_boxed,formula,full,one RGB level added,1,257.4,257.4
+warm,2col_boxed,formula,no-canonical,independent controls,0,,
+warm,2col_boxed,formula,no-canonical,one RGB level added,1,,
+warm,2col_boxed,formula,no-patch,independent controls,0,209.4,209.4
+warm,2col_boxed,formula,no-patch,one RGB level added,1,209.4,209.4
+warm,2col_boxed,formula,no-provisional,independent controls,0,209.9,209.9
+warm,2col_boxed,formula,no-provisional,one RGB level added,1,209.9,209.9
+warm,2col_plain,layout,canonical-only,independent controls,1,203,203
+warm,2col_plain,layout,canonical-only,one RGB level added,1,203,203
+warm,2col_plain,layout,full,independent controls,1,213.8,213.8
+warm,2col_plain,layout,full,one RGB level added,1,213.8,213.8
+warm,2col_plain,layout,no-canonical,independent controls,1,,
+warm,2col_plain,layout,no-canonical,one RGB level added,1,,
+warm,2col_plain,layout,no-patch,independent controls,1,210.4,210.4
+warm,2col_plain,layout,no-patch,one RGB level added,1,210.4,210.4
+warm,2col_plain,layout,no-provisional,independent controls,1,212.5,212.5
+warm,2col_plain,layout,no-provisional,one RGB level added,1,212.5,212.5
+warm,mixed_boxed,layout,canonical-only,independent controls,1,270.2,270.2
+warm,mixed_boxed,layout,canonical-only,one RGB level added,1,270.2,270.2
+warm,mixed_boxed,layout,full,independent controls,1,249.9,249.9
+warm,mixed_boxed,layout,full,one RGB level added,1,249.9,249.9
+warm,mixed_boxed,layout,no-canonical,independent controls,1,,
+warm,mixed_boxed,layout,no-canonical,one RGB level added,1,,
+warm,mixed_boxed,layout,no-patch,independent controls,1,270.2,270.2
+warm,mixed_boxed,layout,no-patch,one RGB level added,1,270.2,270.2
+warm,mixed_boxed,layout,no-provisional,independent controls,1,274,274
+warm,mixed_boxed,layout,no-provisional,one RGB level added,1,274,274
+warm,mixed_plain,figure,canonical-only,independent controls,1,546.9,546.9
+warm,mixed_plain,figure,canonical-only,one RGB level added,1,546.9,546.9
+warm,mixed_plain,figure,full,independent controls,1,,
+warm,mixed_plain,figure,full,one RGB level added,1,754,754
+warm,mixed_plain,figure,no-canonical,independent controls,1,,
+warm,mixed_plain,figure,no-canonical,one RGB level added,1,,
+warm,mixed_plain,figure,no-patch,independent controls,1,507.9,507.9
+warm,mixed_plain,figure,no-patch,one RGB level added,1,507.9,507.9
+warm,mixed_plain,figure,no-provisional,independent controls,1,496.4,496.4
+warm,mixed_plain,figure,no-provisional,one RGB level added,1,496.4,496.4
+burst,1col_boxed,formula,canonical-only,independent controls,1,1566.7,1566.7
+burst,1col_boxed,formula,canonical-only,one RGB level added,1,1566.7,1566.7
+burst,1col_boxed,formula,full,independent controls,1,1786,1786
+burst,1col_boxed,formula,full,one RGB level added,1,1786,1786
+burst,1col_boxed,formula,no-canonical,independent controls,1,,
+burst,1col_boxed,formula,no-canonical,one RGB level added,1,,
+burst,1col_boxed,formula,no-patch,independent controls,1,1524.9,1524.9
+burst,1col_boxed,formula,no-patch,one RGB level added,1,1524.9,1524.9
+burst,1col_boxed,formula,no-provisional,independent controls,1,2523.6,2523.6
+burst,1col_boxed,formula,no-provisional,one RGB level added,1,2523.6,2523.6
+burst,1col_plain,text,canonical-only,independent controls,0,1492.2,1492.2
+burst,1col_plain,text,canonical-only,one RGB level added,1,1492.2,1492.2
+burst,1col_plain,text,full,independent controls,0,2817.7,2817.7
+burst,1col_plain,text,full,one RGB level added,1,2817.7,2817.7
+burst,1col_plain,text,no-canonical,independent controls,0,,
+burst,1col_plain,text,no-canonical,one RGB level added,1,,
+burst,1col_plain,text,no-patch,independent controls,0,1415.7,1415.7
+burst,1col_plain,text,no-patch,one RGB level added,1,1415.7,1415.7
+burst,1col_plain,text,no-provisional,independent controls,0,2816.2,2816.2
+burst,1col_plain,text,no-provisional,one RGB level added,1,2816.2,2816.2
+burst,2col_boxed,formula,canonical-only,independent controls,0,1512.2,1512.2
+burst,2col_boxed,formula,canonical-only,one RGB level added,1,1512.2,1512.2
+burst,2col_boxed,formula,full,independent controls,0,2530,2530
+burst,2col_boxed,formula,full,one RGB level added,1,2530,2530
+burst,2col_boxed,formula,no-canonical,independent controls,0,,
+burst,2col_boxed,formula,no-canonical,one RGB level added,1,,
+burst,2col_boxed,formula,no-patch,independent controls,0,1559.8,1559.8
+burst,2col_boxed,formula,no-patch,one RGB level added,1,1559.8,1559.8
+burst,2col_boxed,formula,no-provisional,independent controls,0,1509.2,1509.2
+burst,2col_boxed,formula,no-provisional,one RGB level added,1,1509.2,1509.2
+burst,2col_plain,layout,canonical-only,independent controls,1,3163.1,3163.1
+burst,2col_plain,layout,canonical-only,one RGB level added,1,3163.1,3163.1
+burst,2col_plain,layout,full,independent controls,1,,
+burst,2col_plain,layout,full,one RGB level added,1,3150.1,3150.1
+burst,2col_plain,layout,no-canonical,independent controls,1,,
+burst,2col_plain,layout,no-canonical,one RGB level added,1,,
+burst,2col_plain,layout,no-patch,independent controls,1,,
+burst,2col_plain,layout,no-patch,one RGB level added,1,2298.9,2298.9
+burst,2col_plain,layout,no-provisional,independent controls,1,,
+burst,2col_plain,layout,no-provisional,one RGB level added,1,3164,3164
+burst,mixed_boxed,layout,canonical-only,independent controls,1,4071.6,4071.6
+burst,mixed_boxed,layout,canonical-only,one RGB level added,1,4071.6,4071.6
+burst,mixed_boxed,layout,full,independent controls,1,4070.7,4070.7
+burst,mixed_boxed,layout,full,one RGB level added,1,4070.7,4070.7
+burst,mixed_boxed,layout,no-canonical,independent controls,1,,
+burst,mixed_boxed,layout,no-canonical,one RGB level added,1,,
+burst,mixed_boxed,layout,no-patch,independent controls,1,4203.6,4203.6
+burst,mixed_boxed,layout,no-patch,one RGB level added,1,4203.6,4203.6
+burst,mixed_boxed,layout,no-provisional,independent controls,1,4065.6,4065.6
+burst,mixed_boxed,layout,no-provisional,one RGB level added,1,4065.6,4065.6
+burst,mixed_plain,figure,canonical-only,independent controls,1,2156.8,2156.8
+burst,mixed_plain,figure,canonical-only,one RGB level added,1,2156.8,2156.8
+burst,mixed_plain,figure,full,independent controls,1,2174.3,2174.3
+burst,mixed_plain,figure,full,one RGB level added,1,2174.3,2174.3
+burst,mixed_plain,figure,no-canonical,independent controls,1,,
+burst,mixed_plain,figure,no-canonical,one RGB level added,1,,
+burst,mixed_plain,figure,no-patch,independent controls,1,3043.9,3043.9
+burst,mixed_plain,figure,no-patch,one RGB level added,1,3043.9,3043.9
+burst,mixed_plain,figure,no-provisional,independent controls,1,2158.1,2158.1
+burst,mixed_plain,figure,no-provisional,one RGB level added,1,2158.1,2158.1
+shipping,1col_boxed,figure,full,independent controls,1,3236.5,3236.5
+shipping,1col_boxed,figure,full,one RGB level added,1,3236.5,3236.5
+shipping,1col_boxed,formula,full,independent controls,1,5162.4,5162.4
+shipping,1col_boxed,formula,full,one RGB level added,1,5162.4,5162.4
+shipping,1col_boxed,layout,full,independent controls,1,6779.4,6779.4
+shipping,1col_boxed,layout,full,one RGB level added,1,6779.4,6779.4
+shipping,1col_boxed,text,full,independent controls,0,,
+shipping,1col_boxed,text,full,one RGB level added,1,3256.3,3256.3
+shipping,1col_plain,figure,full,independent controls,0,8471.4,8471.4
+shipping,1col_plain,figure,full,one RGB level added,1,8471.4,8471.4
+shipping,1col_plain,formula,full,independent controls,1,5764.7,5764.7
+shipping,1col_plain,formula,full,one RGB level added,1,497,5764.7
+shipping,1col_plain,layout,full,independent controls,0,7020.6,7020.6
+shipping,1col_plain,layout,full,one RGB level added,1,7020.6,7020.6
+shipping,1col_plain,text,full,independent controls,0,7425.9,7425.9
+shipping,1col_plain,text,full,one RGB level added,1,7425.9,7425.9
+shipping,2col_boxed,figure,full,independent controls,1,3896.6,3896.6
+shipping,2col_boxed,figure,full,one RGB level added,1,3896.6,3896.6
+shipping,2col_boxed,formula,full,independent controls,0,2644.7,2644.7
+shipping,2col_boxed,formula,full,one RGB level added,1,2644.7,2644.7
+shipping,2col_boxed,layout,full,independent controls,1,4009.2,4009.2
+shipping,2col_boxed,layout,full,one RGB level added,1,4009.2,4009.2
+shipping,2col_boxed,text,full,independent controls,1,3266.9,3266.9
+shipping,2col_boxed,text,full,one RGB level added,1,3266.9,3266.9
+shipping,2col_plain,figure,full,independent controls,1,3416.1,3416.1
+shipping,2col_plain,figure,full,one RGB level added,1,3416.1,3416.1
+shipping,2col_plain,formula,full,independent controls,0,3300.1,3300.1
+shipping,2col_plain,formula,full,one RGB level added,1,3300.1,3300.1
+shipping,2col_plain,layout,full,independent controls,1,4450.4,4450.4
+shipping,2col_plain,layout,full,one RGB level added,1,4450.4,4450.4
+shipping,2col_plain,text,full,independent controls,0,4282.6,4282.6
+shipping,2col_plain,text,full,one RGB level added,1,4282.6,4282.6
+shipping,mixed_boxed,figure,full,independent controls,1,3636.1,3636.1
+shipping,mixed_boxed,figure,full,one RGB level added,1,3636.1,3636.1
+shipping,mixed_boxed,formula,full,independent controls,1,4734.2,4734.2
+shipping,mixed_boxed,formula,full,one RGB level added,1,4734.2,4734.2
+shipping,mixed_boxed,layout,full,independent controls,1,6583.5,6583.5
+shipping,mixed_boxed,layout,full,one RGB level added,1,6583.5,6583.5
+shipping,mixed_boxed,text,full,independent controls,0,5266.7,5266.7
+shipping,mixed_boxed,text,full,one RGB level added,1,5266.7,5266.7
+shipping,mixed_plain,figure,full,independent controls,1,3832.4,3832.4
+shipping,mixed_plain,figure,full,one RGB level added,1,3832.4,3832.4
+shipping,mixed_plain,formula,full,independent controls,1,4573.3,4573.3
+shipping,mixed_plain,formula,full,one RGB level added,1,4573.3,4573.3
+shipping,mixed_plain,layout,full,independent controls,1,4731.7,4731.7
+shipping,mixed_plain,layout,full,one RGB level added,1,4731.7,4731.7
+shipping,mixed_plain,text,full,independent controls,1,4260.1,4260.1
+shipping,mixed_plain,text,full,one RGB level added,1,4260.1,4260.1

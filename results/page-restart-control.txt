@@ -1,0 +1,7 @@
+✔ slice 1: every page ships as a real PDF identical to a cold compile (2546.361375ms)
+    resume wave: 105ms for 1 page(s)
+✔ slice 2: a tail edit resumes from the page checkpoint, wave == cold truth (1527.0745ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+ℹ skipped 0

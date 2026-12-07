@@ -1,0 +1,48 @@
+[
+  {
+    "document": "mixed_plain",
+    "beforeFreshMs": 2165,
+    "afterFreshMs": 2131,
+    "inlinePreservesOriginal": true,
+    "initialMatches": true,
+    "admission": {
+      "mode": "resumed",
+      "fromPage": 6,
+      "firstChanged": 12
+    },
+    "waveMs": 130,
+    "actualPages": 6,
+    "expectedPages": 6,
+    "pageMatches": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "document": "mixed_boxed",
+    "beforeFreshMs": 2208,
+    "afterFreshMs": 2211,
+    "inlinePreservesOriginal": true,
+    "initialMatches": true,
+    "admission": {
+      "mode": "resumed",
+      "fromPage": 6,
+      "firstChanged": 12
+    },
+    "waveMs": 129,
+    "actualPages": 6,
+    "expectedPages": 6,
+    "pageMatches": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+]
