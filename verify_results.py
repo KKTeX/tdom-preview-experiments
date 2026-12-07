@@ -1,0 +1,48 @@
+"""Check recorded data coverage and consistency before publishing the results."""
+import csv
+import gzip
+import json
+from pathlib import Path
+from prepare import DOCS,EDITS
+from analyse_screen import MODES,reduce_case
+
+root=Path(__file__).resolve().parent/"results"
+sentinels={"1col_plain":"text","1col_boxed":"formula","2col_plain":"layout","2col_boxed":"formula",
+           "mixed_plain":"figure","mixed_boxed":"layout"}
+
+
+def read(path):
+    with path.open() as f:
+        return list(csv.DictReader(f))
+
+
+def main():
+    for series in ("live","repeat","warm","burst","shipping"):
+        sub=root/series
+        with gzip.open(sub/"screen-traces.jsonl.gz","rt") as f:
+            raw=[json.loads(line) for line in f]
+        rows=read(sub/"screen.csv")
+        flags=("full",) if series=="shipping" else MODES
+        expected={(d,e,m) for d in DOCS for e in EDITS for m in flags
+                  if series in ("live","shipping") or sentinels[d]==e}
+        assert len(raw)==len(rows)==len(expected)
+        assert {(r['doc'],r['edit'],r['configuration']) for r in raw}==expected
+        for trial,row in zip(raw,rows):
+            calculated=reduce_case(trial)
+            assert all(str(v)==row[k] for k,v in calculated.items()),(series,row)
+            if "frames" not in trial:
+                assert row["error"]
+                continue
+            frames=trial["frames"]
+            assert len(frames)>0 and frames[-1]["hi"]>=12000
+            assert all(a["lo"]<=a["hi"] for a in frames)
+            assert all(a["hi"]<=b["lo"] for a,b in zip(frames,frames[1:]))
+        print(series,len(raw),"recorded;",sum(bool(r["error"]) for r in rows),"failed or excluded")
+    assert len(read(root/"fragments.csv"))==64
+    assert len(read(root/"placement.csv"))==12
+    assert len(read(root/"presentation.csv"))==120
+    assert len(read(root/"screen-controls.csv"))==48
+    assert len(read(root/"redraw.csv"))==54
+
+if __name__=="__main__":
+    main()
