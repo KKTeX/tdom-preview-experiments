@@ -25,10 +25,10 @@ def png(image):
     return "data:image/png;base64,"+base64.b64encode(stream.getvalue()).decode()
 
 
-def assets(doc,refs,out):
-    root=out/doc
+def assets(doc,partner,refs,out):
+    root=out/(doc+"-"+partner)
     shutil.copytree(ROOT/"fixtures",root)
-    for edit in ("formula","figure"):
+    for edit in ("formula",partner):
         name,old,new=EDITS[edit]
         p=root/name
         s=p.read_text()
@@ -39,7 +39,7 @@ def assets(doc,refs,out):
     pdf=doc+".pdf"
     joint=pages(root/pdf,root/"combined")
     originals=pages(refs/(doc+"-original")/pdf,root/"initial")
-    singles=[pages(refs/(doc+"-"+e)/pdf,root/e) for e in ("formula","figure")]
+    singles=[pages(refs/(doc+"-"+e)/pdf,root/e) for e in ("formula",partner)]
     # The tested presentation unit is the first physical page.
     old=originals[1]
     expected=joint[1]
@@ -98,22 +98,22 @@ SCRIPT="""async ({asset,mode})=>{
 def main():
     refs,out=map(Path,sys.argv[1:])
     out.mkdir(parents=True,exist_ok=False)
-    prepared={d:assets(d,refs,out) for d in sorted(DOCS)}
+    prepared={(d,k):assets(d,k,refs,out) for d in sorted(DOCS) for k in ("figure","text")}
     with sync_playwright() as pw,(out/"presentation.csv").open("w",newline="") as f:
         browser=pw.chromium.launch(channel="chrome")
         w=csv.writer(f,lineterminator="\n")
-        w.writerow(["document","repeat","policy","eligible","formula_decode_ms","figure_decode_ms",
-                    "formula_draw_ms","figure_draw_ms","mixed_frames","stale_pixel_ms","final_wrong_pixels"])
-        order=[(d,i,m) for d in sorted(DOCS) for i in range(5) for m in ("atomic-page","ready-region")]
+        w.writerow(["document","partner","repeat","policy","eligible","formula_decode_ms","partner_decode_ms",
+                    "formula_draw_ms","partner_draw_ms","mixed_frames","stale_pixel_ms","final_wrong_pixels"])
+        order=[(d,k,i,m) for d,k in sorted(prepared) for i in range(5) for m in ("atomic-page","ready-region")]
         random.Random(20261208).shuffle(order)
-        for d,i,m in order:
-            if prepared[d] is None:
-                w.writerow([d,i,m,0]+[""]*7)
+        for d,k,i,m in order:
+            if prepared[d,k] is None:
+                w.writerow([d,k,i,m,0]+[""]*7)
                 continue
             page=browser.new_page()
             page.set_content('<canvas></canvas>')
-            r=page.evaluate(SCRIPT,{"asset":prepared[d],"mode":m})
-            w.writerow([d,i,m,1,*r["ready"],*r["times"],sum(x["painted"]==1 for x in r["frames"]),r["stale"],r["wrong"]])
+            r=page.evaluate(SCRIPT,{"asset":prepared[d,k],"mode":m})
+            w.writerow([d,k,i,m,1,*r["ready"],*r["times"],sum(x["painted"]==1 for x in r["frames"]),r["stale"],r["wrong"]])
             f.flush()
             page.close()
         browser.close()
