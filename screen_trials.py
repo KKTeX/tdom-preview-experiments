@@ -138,7 +138,10 @@ def trial(base,browser,doc,edit,mode,out,refs,reference_root,warm=False,burst=Fa
     root=ROOT/"fixtures"
     f=root/(doc+".tex")
     original=refs[doc]
-    exact=ref_pages(browser,reference_root/(doc+"-"+edit)/f.name.replace(".tex",".pdf"))
+    key=(doc,edit)
+    if key not in refs:
+        refs[key]=ref_pages(browser,reference_root/(doc+"-"+edit)/(doc+".pdf"))
+    exact=refs[key]
     boxes=groups(original,exact)
     assert boxes
     features=feature_pixels(original,exact)

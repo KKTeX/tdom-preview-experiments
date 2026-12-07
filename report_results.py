@@ -58,6 +58,10 @@ def main():
     off_g=count(authority,"stable_global_ms")
     text+=["",f"Within the observation window, the full configuration reached stable local agreement in {strict_l}/24 cases and stable whole-document agreement in {strict_g}/24. The corresponding whole-document count with post-edit canonical compilation disabled was {off_g}/24.",
            "",f"完全構成で終了時まで局所一致を維持したのは24ケース中{strict_l}、文書全体では{strict_g}だった。編集後の正本を止めた構成での全体一致は{off_g}/24だった。"]
+    presented=sum(r.get("last_all_current_canonical")=="1" for r in full)
+    peak=max(float(r["last_global_error"]) for r in full if not r["error"])
+    text+=["",f"The final screenshot sample carried the new canonical revision on every page in {presented}/24 full trials. The largest final tile-mean RGB error across full trials was {peak:.6f} on a 0–1 scale ({255*peak:.2f} channel levels out of 255). A strict miss here must not be equated to an incorrect mathematical symbol.",
+           "",f"完全構成では{presented}/24試行で最後の観測時に全ページが新しい正本の版番号を持っていた。終了時の最大タイル平均誤差は255階調換算で{255*peak:.2f}。厳密判定の未達だけから、数式記号や配置が読者に分かるほど誤っていたとは言えない。"]
     if strict_g<24:
         text+=["","The strict full-configuration endpoint was missed in at least one case. These measurements therefore cannot establish that the full configuration meets all three requirements throughout the tested corpus.",
                "","完全構成自体が全ケースで厳密な全体一致に達していないため、この結果から「3段階がそろえば全条件で十分で、どれかを欠くと失敗する」とは結論できない。"]
