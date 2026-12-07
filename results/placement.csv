@@ -1,0 +1,13 @@
+document,placement,old_page,old_x,old_y,new_page,new_x,new_y,common_page_wrong_pixels,extra_old_pages,missing_new_pages,target_region_wrong_pixels
+1col_boxed,cached-origin,2,113,113,2,354,113,366267,1,0,173999
+1col_boxed,reference-origin,2,113,113,2,354,113,105267,1,0,0
+1col_plain,cached-origin,2,113,182,2,354,272,328013,0,0,173992
+1col_plain,reference-origin,2,113,182,2,354,272,45330,0,0,0
+2col_boxed,cached-origin,1,612,113,1,729,113,164711,0,0,40368
+2col_boxed,reference-origin,1,612,113,1,729,113,104159,0,0,0
+2col_plain,cached-origin,1,612,264,1,729,113,140077,1,0,40368
+2col_plain,reference-origin,1,612,264,1,729,113,66724,1,0,0
+mixed_boxed,cached-origin,2,113,113,2,354,113,1093563,1,0,173999
+mixed_boxed,reference-origin,2,113,113,2,354,113,832563,1,0,0
+mixed_plain,cached-origin,2,113,182,2,354,272,328013,0,0,173992
+mixed_plain,reference-origin,2,113,182,2,354,272,45330,0,0,0

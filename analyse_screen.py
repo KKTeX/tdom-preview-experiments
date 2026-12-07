@@ -1,0 +1,83 @@
+"""Reduce screen samples without imputing an observed time for any timeout."""
+import argparse
+import csv
+import gzip
+import json
+import statistics
+from pathlib import Path
+from prepare import DOCS,EDITS
+
+MODES=("full","no-provisional","no-patch","no-canonical","canonical-only")
+
+
+def stable(frames,mask):
+    if not mask[-1]:
+        return ""
+    i=len(mask)-1
+    while i and mask[i-1]:
+        i-=1
+    return frames[i]["hi"]
+
+
+def reduce_case(r):
+    row=dict(document=r["doc"],edit=r["edit"],configuration=r["configuration"],error=r.get("error",""))
+    if row["error"]:
+        return row
+    if r["code"]!=200 or r["replyRev"]!=r["initial"]+1:
+        row["error"]="edit response or source revision invalid"
+        return row
+    f=r["frames"]
+    loc=[s["local"]<=r["local_tol"] for s in f]
+    glob=[a and s["count"]==r["expected_pages"] and s["global_error"]<=r["global_tol"] for a,s in zip(loc,f)]
+    if not r["valid_control"]:
+        row["error"]="old or shifted reference indistinguishable"
+    row.update(policy=r["policy"],frames=len(f),max_sample_gap_ms=round(max(b["hi"]-a["hi"] for a,b in zip(f,f[1:])),1),
+               last_sample_ms=f[-1]["hi"],local_tol=r["local_tol"],global_tol=r["global_tol"],
+               initial_source_rev=r["initial"],accepted_source_rev=r["replyRev"],last_canonical_rev=r["finalRev"],
+               first_local_ms=next((s["hi"] for s,passed in zip(f,loc) if passed),""),
+               stable_local_ms=stable(f,loc),stable_global_ms=stable(f,glob),
+               unchanged_samples=sum(s["old"]==0 for s in f),
+               apparent_local_regressions=sum(x and not y for x,y in zip(loc,loc[1:])),
+               last_local_error=f[-1]["local"],last_global_error=f[-1]["global_error"],
+               **r["gates"])
+    return row
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("source",type=Path)
+    p.add_argument("output",type=Path)
+    p.add_argument("--partial",action="store_true")
+    a=p.parse_args()
+    a.output.mkdir(parents=True,exist_ok=True)
+    records=[json.loads(f.read_text()) for f in sorted(a.source.glob("*.json"))]
+    expected={(d,e,m) for d in DOCS for e in EDITS for m in MODES}
+    seen={(d["doc"],d["edit"],d["configuration"]) for d in records}
+    assert seen<=expected and len(records)==len(seen)
+    if not a.partial and seen!=expected:
+        raise ValueError(f"Missing {len(expected-seen)} trials")
+    rows=[reduce_case(r) for r in records]
+    with (a.output/"screen.csv").open("w",newline="") as s:
+        w=csv.DictWriter(s,list(dict.fromkeys(k for r in rows for k in r)),lineterminator="\n")
+        w.writeheader();w.writerows(rows)
+    with gzip.open(a.output/"screen-traces.jsonl.gz","wt") as f:
+        for r in records:
+            f.write(json.dumps(r,separators=(",",":"))+"\n")
+    with (a.output/"paired.csv").open("w",newline="") as s:
+        names=["configuration","endpoint","assigned","control_valid","reached","full_and_variant_reached","paired_median_delta_ms"]
+        w=csv.writer(s,lineterminator="\n");w.writerow(names)
+        by_key={(r["configuration"],r["document"],r["edit"]):r for r in rows}
+        for m in MODES:
+            assigned=[r for r in rows if r["configuration"]==m]
+            for end in ("first_local_ms","stable_local_ms","stable_global_ms"):
+                valid=[r for r in assigned if not r["error"]]
+                ok=[r for r in valid if r[end]!=""]
+                diffs=[]
+                for r in ok:
+                    base=by_key.get(("full",r["document"],r["edit"]))
+                    if base and not base["error"] and base[end]!="":
+                        diffs.append(r[end]-base[end])
+                w.writerow([m,end,len(assigned),len(valid),len(ok),len(diffs),round(statistics.median(diffs),1) if diffs else ""])
+
+if __name__=="__main__":
+    main()
