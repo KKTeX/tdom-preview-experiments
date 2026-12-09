@@ -1,5 +1,9 @@
 # TDOMの三段階プレビューの評価
 
+## 評価対象の版
+
+次回の測定では、TDOMの `claude/ship-local-frontier` のコミット `a3ffef9593b7dbfd6c5fe7098d0c25dafc153a64` を使用する。既存の [12月7日の測定結果](results/findings.md) は `ca21f5737390631fbf1c529bfe4bff60e6c637a0` で取得した。旧測定の再現には実験リポジトリの `38e0d5e` と同版のサブモジュールを使用する。
+
 即描き（仮表示）、パッチ（局所組版結果の差し替え）、正規版（全文を組版した確定表示）の寄与を、同じ編集を再生する除去実験で調べる。
 
 - [実験結果と考察 / Results in English and Japanese](results/findings.md)
