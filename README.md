@@ -4,7 +4,7 @@
 
 [再現手順・実験番号の対応表](aless-sky/reproduction/) · [原稿と全図版](aless-sky/paper/) · [25ページ版PDF](aless-sky/paper/sky25.pdf) · [編集前後の対応](aless-sky/design.json) · [全測定値](aless-sky/no-wait/results/trials.csv)
 
-[固定版のダウンロード（ZIP）](https://github.com/KKTeX/tdom-preview-experiments/archive/refs/tags/aless-sky-v1.zip) には、架空の英語論文の原稿、図版、画面記録、再集計コードが含まれる。展開後、ルートで次を実行すると、サーバーを起動せずに記録を検査し、各実験の中央値と四分位数を再計算できる。
+[固定版のダウンロード（ZIP）](https://codeload.github.com/KKTeX/tdom-preview-experiments/zip/refs/tags/aless-sky-v1) には、架空の英語論文の原稿、図版、画面記録、再集計コードが含まれる。展開後、ルートで次を実行すると、サーバーを起動せずに記録を検査し、各実験の中央値と四分位数を再計算できる。
 
     python3 aless-sky/reproduction/verify.py > summary.csv
 
