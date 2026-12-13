@@ -1,8 +1,18 @@
 # TDOMの三段階プレビューの評価
 
+## ALESS · 537試行の実験資料 / Replication materials
+
+[再現手順・実験番号の対応表](aless-sky/reproduction/) · [原稿と全図版](aless-sky/paper/) · [25ページ版PDF](aless-sky/paper/sky25.pdf) · [編集前後の対応](aless-sky/design.json) · [全測定値](aless-sky/no-wait/results/trials.csv)
+
+[固定版のダウンロード（ZIP）](https://github.com/KKTeX/tdom-preview-experiments/archive/refs/tags/aless-sky-v1.zip) には、架空の英語論文の原稿、図版、画面記録、再集計コードが含まれる。展開後、ルートで次を実行すると、サーバーを起動せずに記録を検査し、各実験の中央値と四分位数を再計算できる。
+
+    python3 aless-sky/reproduction/verify.py > summary.csv
+
+測定に使ったエンジンも取得する場合は再現手順の再帰クローンを使用する。以下の旧実験は、別の原稿と評価条件による記録である。
+
 ## 評価対象の版
 
-次回の測定では、TDOMの `claude/ship-local-frontier` のコミット `a3ffef9593b7dbfd6c5fe7098d0c25dafc153a64` を使用する。既存の [12月7日の測定結果](results/findings.md) は `ca21f5737390631fbf1c529bfe4bff60e6c637a0` で取得した。旧測定の再現には実験リポジトリの `38e0d5e` と同版のサブモジュールを使用する。
+現行の測定では、TDOMの `claude/ship-local-frontier` のコミット `a3ffef9593b7dbfd6c5fe7098d0c25dafc153a64` を使用した。既存の [12月7日の測定結果](results/findings.md) は `ca21f5737390631fbf1c529bfe4bff60e6c637a0` で取得した。旧測定の再現には実験リポジトリの `38e0d5e` と同版のサブモジュールを使用する。
 
 即描き（仮表示）、パッチ（局所組版結果の差し替え）、正規版（全文を組版した確定表示）の寄与を、同じ編集を再生する除去実験で調べる。
 

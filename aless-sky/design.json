@@ -1,0 +1,2505 @@
+[
+ {
+  "op": "word",
+  "position": "start",
+  "page": 1,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     134.9298858642578,
+     411.0671691894531
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-word-start",
+   "pages": 25,
+   "sha256": "a839ae023d615b77cd47f7e9319fbc4d89c94cb696510b88a274fc81e404e26d",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     135.1889190673828,
+     411.0671691894531
+    ]
+   ]
+  },
+  "offset": 1512,
+  "end": 1516,
+  "insert": "grey"
+ },
+ {
+  "op": "math",
+  "position": "start",
+  "page": 1,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     134.9298858642578,
+     411.0671691894531
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-math-start",
+   "pages": 25,
+   "sha256": "178781e889c1998bcfbbb8f1b95351f8d7e5e802b6403d6dce85ec93bb2b9909",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     484.5851135253906,
+     173.68455505371094,
+     498.7021789550781
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     274.7510070800781,
+     439.3559265136719,
+     290.4549560546875,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     467.64910888671875,
+     114.97472381591797,
+     481.76617431640625
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     134.9298858642578,
+     411.0671691894531
+    ]
+   ]
+  },
+  "offset": 1647,
+  "end": 1648,
+  "insert": "\\frac{x}{y}"
+ },
+ {
+  "op": "math-inline",
+  "position": "start",
+  "page": 1,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     134.9298858642578,
+     411.0671691894531
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-math-inline-start",
+   "pages": 25,
+   "sha256": "a31c91b914c27aeafa710e0d2e1d60f9c6e01e6ef0d3c62981d924ffcd089f6c",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     134.9298858642578,
+     411.0671691894531
+    ]
+   ]
+  },
+  "offset": 1672,
+  "end": 1673,
+  "insert": "\\frac{x}{y}"
+ },
+ {
+  "op": "image",
+  "position": "start",
+  "page": 1,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     134.9298858642578,
+     411.0671691894531
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-image-start",
+   "pages": 25,
+   "sha256": "f1d776dc3384e7803a1d66fb2c88e715d69479ebee1c84c3956ca563d695458a",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     615.3361206054688,
+     173.68455505371094,
+     629.4531860351562
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     134.9298858642578,
+     411.0671691894531
+    ]
+   ]
+  },
+  "offset": 1717,
+  "end": 1717,
+  "insert": "\\noindent\\includegraphics[width=60mm]{blurred.png}\\par\n\n"
+ },
+ {
+  "op": "paste",
+  "position": "start",
+  "page": 1,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     134.9298858642578,
+     411.0671691894531
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-paste-start",
+   "pages": 26,
+   "sha256": "09bb47a86b1c8476ae6e6853fc0a89068292d1cf6a8e76d390112f10743a5390",
+   "downstream": [
+    2,
+    [
+     62.36199951171875,
+     338.05810546875,
+     173.68455505371094,
+     352.1751708984375
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.14190673828125,
+     291.6499328613281,
+     449.1045227050781
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.4471130371094,
+     114.97472381591797,
+     476.5641784667969
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.88909912109375,
+     134.9298858642578,
+     411.00616455078125
+    ]
+   ]
+  },
+  "offset": 1717,
+  "end": 1717,
+  "insert": "Supplementary note 1. The target centroid was fitted on the sharper frame and then held fixed. This separates a change in aperture loss from a change in the measured position.\n\nSupplementary note 2. The local sky estimate excludes the central pair. The same rejection threshold was applied to positive and negative excursions around the median.\n\nSupplementary note 3. The detector gain is one electron per count. Keeping the raw scale avoids an additional rounding error when the background is removed.\n\nSupplementary note 4. The aperture centre falls between columns in this exposure. Boundary pixels were weighted by the fraction of their area inside the circle.\n\nSupplementary note 5. The comparison star was masked before fitting the sky gradient. Without the mask its outer wings would bias the intercept upwards.\n\nSupplementary note 6. The orientation of the line joining the two stars was retained when the point spread function was broadened for the second extraction.\n\nSupplementary note 7. The input flux was assigned before the noise draw. Using the measured total as the denominator would correlate the recovery and its uncertainty.\n\nSupplementary note 8. The background map was evaluated at the centre of each pixel. Over the diameter of the aperture the fitted slope contributes less than one count.\n\nSupplementary note 9. The outer annulus was expanded by two pixels as a check on the local estimate. This change leaves the source aperture untouched.\n\nSupplementary note 10. The raw image contains a weak gradient along the longer detector axis. We subtracted the fitted plane from both exposures before forming a difference.\n\nSupplementary note 11. The companion amplitude was estimated outside the target aperture. The fit uses pixels at the same radius on the opposite side of the companion.\n\nSupplementary note 12. The reference star was checked for saturation before scaling either image. Saturated pixels would make the sharper exposure appear too faint.\n\nSupplementary note 13. The broad exposure was sampled at the same pixel spacing as the sharp exposure. No interpolation was applied to the measured sky counts.\n\nSupplementary note 14. The inner edge of the sky annulus lies beyond the companion centroid. Pixels closer to that centroid than to the target were omitted in a second pass.\n\nSupplementary note 15. The fit was repeated with a constant sky in place of the tilted plane. The difference was recorded as a separate background diagnostic.\n\nSupplementary note 16. The target flux was measured again after shifting the centre by half a pixel. This test isolates sensitivity to subpixel registration errors.\n\nSupplementary note 17. The variance estimate includes the source counts and the read variance of each aperture pixel. The sky model itself is treated as fixed.\n\nSupplementary note 18. The two exposures were processed independently before the flux ratio was formed. This preserves the distinction between shared and independent errors.\n\nSupplementary note 19. The outermost pixels of the frame were excluded from the comparison. A truncated sky ring there would change the effective background area.\n\nSupplementary note 20. The final aperture sum was stored alongside its uncertainty and seed. This permits another extraction with the same realization of the detector noise.\n\n"
+ },
+ {
+  "op": "delete",
+  "position": "start",
+  "page": 1,
+  "length": 25,
+  "old": {
+   "source": "sky25-paste-start",
+   "pages": 26,
+   "sha256": "09bb47a86b1c8476ae6e6853fc0a89068292d1cf6a8e76d390112f10743a5390",
+   "downstream": [
+    2,
+    [
+     62.36199951171875,
+     338.05810546875,
+     173.68455505371094,
+     352.1751708984375
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.14190673828125,
+     291.6499328613281,
+     449.1045227050781
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.4471130371094,
+     114.97472381591797,
+     476.5641784667969
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.88909912109375,
+     134.9298858642578,
+     411.00616455078125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     134.9298858642578,
+     411.0671691894531
+    ]
+   ]
+  },
+  "offset": 1717,
+  "end": 5031,
+  "insert": ""
+ },
+ {
+  "op": "word",
+  "position": "middle",
+  "page": 13,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-word-middle",
+   "pages": 25,
+   "sha256": "0cfd325342d912355458fde21a63ad85b03837eb5f004c249035adec7afbd7da",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.45042419433594,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 30500,
+  "end": 30504,
+  "insert": "grey"
+ },
+ {
+  "op": "math",
+  "position": "middle",
+  "page": 13,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-math-middle",
+   "pages": 25,
+   "sha256": "f92244fd950e9e80c51438552773f7a21d62c4f5e01e47464fe0398143f7c4aa",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     227.2381134033203,
+     173.68455505371094,
+     241.35516357421875
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     274.7510070800781,
+     182.00892639160156,
+     290.4549560546875,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     210.30213928222656,
+     114.97472381591797,
+     224.419189453125
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 30630,
+  "end": 30631,
+  "insert": "\\frac{x}{y}"
+ },
+ {
+  "op": "math-inline",
+  "position": "middle",
+  "page": 13,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-math-inline-middle",
+   "pages": 25,
+   "sha256": "de77ae59ad4fac709c8a456de37294bb5bed819edaf8c46bb69da17878a3f60e",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 30655,
+  "end": 30656,
+  "insert": "\\frac{x}{y}"
+ },
+ {
+  "op": "image",
+  "position": "middle",
+  "page": 13,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-image-middle",
+   "pages": 25,
+   "sha256": "9f15fc34b5103bb0c1c60db25af1f3d8e1099ee8274ae39d61b7c65d22bf730e",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     357.9891052246094,
+     173.68455505371094,
+     372.1061706542969
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 30700,
+  "end": 30700,
+  "insert": "\\noindent\\includegraphics[width=60mm]{blurred.png}\\par\n\n"
+ },
+ {
+  "op": "paste",
+  "position": "middle",
+  "page": 13,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-paste-middle",
+   "pages": 26,
+   "sha256": "fd48dbadb1f1b2f13bd932a9fddb247cb1e9d70fb656d95a10dc6e715401a993",
+   "downstream": [
+    14,
+    [
+     62.36199951171875,
+     78.03412628173828,
+     173.68455505371094,
+     92.15119171142578
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     180.4868927001953,
+     291.6499328613281,
+     190.4495391845703
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     202.42213439941406,
+     114.97472381591797,
+     216.5391845703125
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 30700,
+  "end": 30700,
+  "insert": "Supplementary note 1. The target centroid was fitted on the sharper frame and then held fixed. This separates a change in aperture loss from a change in the measured position.\n\nSupplementary note 2. The local sky estimate excludes the central pair. The same rejection threshold was applied to positive and negative excursions around the median.\n\nSupplementary note 3. The detector gain is one electron per count. Keeping the raw scale avoids an additional rounding error when the background is removed.\n\nSupplementary note 4. The aperture centre falls between columns in this exposure. Boundary pixels were weighted by the fraction of their area inside the circle.\n\nSupplementary note 5. The comparison star was masked before fitting the sky gradient. Without the mask its outer wings would bias the intercept upwards.\n\nSupplementary note 6. The orientation of the line joining the two stars was retained when the point spread function was broadened for the second extraction.\n\nSupplementary note 7. The input flux was assigned before the noise draw. Using the measured total as the denominator would correlate the recovery and its uncertainty.\n\nSupplementary note 8. The background map was evaluated at the centre of each pixel. Over the diameter of the aperture the fitted slope contributes less than one count.\n\nSupplementary note 9. The outer annulus was expanded by two pixels as a check on the local estimate. This change leaves the source aperture untouched.\n\nSupplementary note 10. The raw image contains a weak gradient along the longer detector axis. We subtracted the fitted plane from both exposures before forming a difference.\n\nSupplementary note 11. The companion amplitude was estimated outside the target aperture. The fit uses pixels at the same radius on the opposite side of the companion.\n\nSupplementary note 12. The reference star was checked for saturation before scaling either image. Saturated pixels would make the sharper exposure appear too faint.\n\nSupplementary note 13. The broad exposure was sampled at the same pixel spacing as the sharp exposure. No interpolation was applied to the measured sky counts.\n\nSupplementary note 14. The inner edge of the sky annulus lies beyond the companion centroid. Pixels closer to that centroid than to the target were omitted in a second pass.\n\nSupplementary note 15. The fit was repeated with a constant sky in place of the tilted plane. The difference was recorded as a separate background diagnostic.\n\nSupplementary note 16. The target flux was measured again after shifting the centre by half a pixel. This test isolates sensitivity to subpixel registration errors.\n\nSupplementary note 17. The variance estimate includes the source counts and the read variance of each aperture pixel. The sky model itself is treated as fixed.\n\nSupplementary note 18. The two exposures were processed independently before the flux ratio was formed. This preserves the distinction between shared and independent errors.\n\nSupplementary note 19. The outermost pixels of the frame were excluded from the comparison. A truncated sky ring there would change the effective background area.\n\nSupplementary note 20. The final aperture sum was stored alongside its uncertainty and seed. This permits another extraction with the same realization of the detector noise.\n\n"
+ },
+ {
+  "op": "delete",
+  "position": "middle",
+  "page": 13,
+  "length": 25,
+  "old": {
+   "source": "sky25-paste-middle",
+   "pages": 26,
+   "sha256": "fd48dbadb1f1b2f13bd932a9fddb247cb1e9d70fb656d95a10dc6e715401a993",
+   "downstream": [
+    14,
+    [
+     62.36199951171875,
+     78.03412628173828,
+     173.68455505371094,
+     92.15119171142578
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     180.4868927001953,
+     291.6499328613281,
+     190.4495391845703
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     202.42213439941406,
+     114.97472381591797,
+     216.5391845703125
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 30700,
+  "end": 34014,
+  "insert": ""
+ },
+ {
+  "op": "word",
+  "position": "end",
+  "page": 25,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     210.3271026611328,
+     173.68455505371094,
+     224.44415283203125
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     169.9339141845703,
+     291.6499328613281,
+     179.8965606689453
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     193.39112854003906,
+     114.97472381591797,
+     207.5081787109375
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-word-end",
+   "pages": 25,
+   "sha256": "0e3ea844823b9d08cefc6245c75ee47a503fd9e7851686e394c1dcc6ced0e4c9",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     210.4470977783203,
+     173.68455505371094,
+     224.56414794921875
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     170.05287170410156,
+     291.6499328613281,
+     180.01551818847656
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     193.51112365722656,
+     114.97472381591797,
+     207.628173828125
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     135.21881103515625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 60720,
+  "end": 60724,
+  "insert": "grey"
+ },
+ {
+  "op": "math",
+  "position": "end",
+  "page": 25,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     210.3271026611328,
+     173.68455505371094,
+     224.44415283203125
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     169.9339141845703,
+     291.6499328613281,
+     179.8965606689453
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     193.39112854003906,
+     114.97472381591797,
+     207.5081787109375
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-math-end",
+   "pages": 25,
+   "sha256": "d699fec594b0e69b0141d24c517ec5338b1b2c080d338bb2a01c1110d7cf3ff5",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     215.16310119628906,
+     173.68455505371094,
+     229.2801513671875
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     274.7510070800781,
+     169.9339141845703,
+     290.4549560546875,
+     179.8965606689453
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     198.2271270751953,
+     114.97472381591797,
+     212.34417724609375
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 60834,
+  "end": 60835,
+  "insert": "\\frac{x}{y}"
+ },
+ {
+  "op": "math-inline",
+  "position": "end",
+  "page": 25,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     210.3271026611328,
+     173.68455505371094,
+     224.44415283203125
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     169.9339141845703,
+     291.6499328613281,
+     179.8965606689453
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     193.39112854003906,
+     114.97472381591797,
+     207.5081787109375
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-math-inline-end",
+   "pages": 25,
+   "sha256": "5ccd84c83895286710cd2f594b6049c69a036cfc95b6f152ed6025f5fe9cf8e6",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     210.3271026611328,
+     173.68455505371094,
+     224.44415283203125
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     169.9339141845703,
+     291.6499328613281,
+     179.8965606689453
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     193.39112854003906,
+     114.97472381591797,
+     207.5081787109375
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 60859,
+  "end": 60860,
+  "insert": "\\frac{x}{y}"
+ },
+ {
+  "op": "image",
+  "position": "end",
+  "page": 25,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     210.3271026611328,
+     173.68455505371094,
+     224.44415283203125
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     169.9339141845703,
+     291.6499328613281,
+     179.8965606689453
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     193.39112854003906,
+     114.97472381591797,
+     207.5081787109375
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-image-end",
+   "pages": 25,
+   "sha256": "f7dffe6968c2f00f8461cd5e305c48b39f9a2082e4a934a8e8210ca2b978a50d",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     345.91412353515625,
+     173.68455505371094,
+     360.03118896484375
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     169.9339141845703,
+     291.6499328613281,
+     179.8965606689453
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     193.39112854003906,
+     114.97472381591797,
+     207.5081787109375
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 60904,
+  "end": 60904,
+  "insert": "\\noindent\\includegraphics[width=60mm]{blurred.png}\\par\n\n"
+ },
+ {
+  "op": "paste",
+  "position": "end",
+  "page": 25,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     210.3271026611328,
+     173.68455505371094,
+     224.44415283203125
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     169.9339141845703,
+     291.6499328613281,
+     179.8965606689453
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     193.39112854003906,
+     114.97472381591797,
+     207.5081787109375
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-paste-end",
+   "pages": 26,
+   "sha256": "d219fafaefc7856295153ca79e08d5a7f64de540b045e8fc7c3f1403b4a63be6",
+   "downstream": [
+    26,
+    [
+     62.36199951171875,
+     61.09711837768555,
+     173.68455505371094,
+     75.21417999267578
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     168.4718780517578,
+     291.6499328613281,
+     178.4345245361328
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     190.4671173095703,
+     114.97472381591797,
+     204.58416748046875
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 60904,
+  "end": 60904,
+  "insert": "Supplementary note 1. The target centroid was fitted on the sharper frame and then held fixed. This separates a change in aperture loss from a change in the measured position.\n\nSupplementary note 2. The local sky estimate excludes the central pair. The same rejection threshold was applied to positive and negative excursions around the median.\n\nSupplementary note 3. The detector gain is one electron per count. Keeping the raw scale avoids an additional rounding error when the background is removed.\n\nSupplementary note 4. The aperture centre falls between columns in this exposure. Boundary pixels were weighted by the fraction of their area inside the circle.\n\nSupplementary note 5. The comparison star was masked before fitting the sky gradient. Without the mask its outer wings would bias the intercept upwards.\n\nSupplementary note 6. The orientation of the line joining the two stars was retained when the point spread function was broadened for the second extraction.\n\nSupplementary note 7. The input flux was assigned before the noise draw. Using the measured total as the denominator would correlate the recovery and its uncertainty.\n\nSupplementary note 8. The background map was evaluated at the centre of each pixel. Over the diameter of the aperture the fitted slope contributes less than one count.\n\nSupplementary note 9. The outer annulus was expanded by two pixels as a check on the local estimate. This change leaves the source aperture untouched.\n\nSupplementary note 10. The raw image contains a weak gradient along the longer detector axis. We subtracted the fitted plane from both exposures before forming a difference.\n\nSupplementary note 11. The companion amplitude was estimated outside the target aperture. The fit uses pixels at the same radius on the opposite side of the companion.\n\nSupplementary note 12. The reference star was checked for saturation before scaling either image. Saturated pixels would make the sharper exposure appear too faint.\n\nSupplementary note 13. The broad exposure was sampled at the same pixel spacing as the sharp exposure. No interpolation was applied to the measured sky counts.\n\nSupplementary note 14. The inner edge of the sky annulus lies beyond the companion centroid. Pixels closer to that centroid than to the target were omitted in a second pass.\n\nSupplementary note 15. The fit was repeated with a constant sky in place of the tilted plane. The difference was recorded as a separate background diagnostic.\n\nSupplementary note 16. The target flux was measured again after shifting the centre by half a pixel. This test isolates sensitivity to subpixel registration errors.\n\nSupplementary note 17. The variance estimate includes the source counts and the read variance of each aperture pixel. The sky model itself is treated as fixed.\n\nSupplementary note 18. The two exposures were processed independently before the flux ratio was formed. This preserves the distinction between shared and independent errors.\n\nSupplementary note 19. The outermost pixels of the frame were excluded from the comparison. A truncated sky ring there would change the effective background area.\n\nSupplementary note 20. The final aperture sum was stored alongside its uncertainty and seed. This permits another extraction with the same realization of the detector noise.\n\n"
+ },
+ {
+  "op": "delete",
+  "position": "end",
+  "page": 25,
+  "length": 25,
+  "old": {
+   "source": "sky25-paste-end",
+   "pages": 26,
+   "sha256": "d219fafaefc7856295153ca79e08d5a7f64de540b045e8fc7c3f1403b4a63be6",
+   "downstream": [
+    26,
+    [
+     62.36199951171875,
+     61.09711837768555,
+     173.68455505371094,
+     75.21417999267578
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     168.4718780517578,
+     291.6499328613281,
+     178.4345245361328
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     190.4671173095703,
+     114.97472381591797,
+     204.58416748046875
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     210.3271026611328,
+     173.68455505371094,
+     224.44415283203125
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     169.9339141845703,
+     291.6499328613281,
+     179.8965606689453
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     193.39112854003906,
+     114.97472381591797,
+     207.5081787109375
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 60904,
+  "end": 64218,
+  "insert": ""
+ },
+ {
+  "op": "cell",
+  "position": "start",
+  "page": 3,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": null,
+   "formula": null,
+   "following_math": null,
+   "previous": null
+  },
+  "new": {
+   "source": "sky25-cell-start",
+   "pages": 25,
+   "sha256": "bca0c33098a9c5d3a501963cf869f462d48dc7a979a0ec421a6f5e7b7254164f",
+   "downstream": null,
+   "formula": null,
+   "following_math": null,
+   "previous": null
+  },
+  "offset": 5639,
+  "end": 5642,
+  "insert": "123"
+ },
+ {
+  "op": "row",
+  "position": "start",
+  "page": 3,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": null,
+   "formula": null,
+   "following_math": null,
+   "previous": null
+  },
+  "new": {
+   "source": "sky25-row-start",
+   "pages": 25,
+   "sha256": "4ad86f5de06deb9f989391499be73f2cc6c01ab7c7c81e60a64779130eb739e1",
+   "downstream": null,
+   "formula": null,
+   "following_math": null,
+   "previous": null
+  },
+  "offset": 5647,
+  "end": 5647,
+  "insert": "1 & 1.0000 & 0.9973 & 0.9726 & 0.8933 \\\\\n1"
+ },
+ {
+  "op": "cell",
+  "position": "middle",
+  "page": 13,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-cell-middle",
+   "pages": 25,
+   "sha256": "50e894918255277d260f7f45b30b3e46dc076e90d9616cf73272fe169ce857c7",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 31434,
+  "end": 31438,
+  "insert": "8123"
+ },
+ {
+  "op": "row",
+  "position": "middle",
+  "page": 13,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-row-middle",
+   "pages": 25,
+   "sha256": "50c48edc6e0eeadd46ab9fc57cbb097c2b1f16ae84f385eed044cc3cb27c3720",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 31448,
+  "end": 31448,
+  "insert": "5b & 42.12 & 12997 & 149.7 & 0.8123 \\\\\nF008-0"
+ },
+ {
+  "op": "cell",
+  "position": "end",
+  "page": 25,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     210.3271026611328,
+     173.68455505371094,
+     224.44415283203125
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     169.9339141845703,
+     291.6499328613281,
+     179.8965606689453
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     193.39112854003906,
+     114.97472381591797,
+     207.5081787109375
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-cell-end",
+   "pages": 25,
+   "sha256": "7f67f0d86f984b3964c602b87d783b95881f2b8e05cd6045f14225b0d1480ea9",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     210.3271026611328,
+     173.68455505371094,
+     224.44415283203125
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     169.9339141845703,
+     291.6499328613281,
+     179.8965606689453
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     193.39112854003906,
+     114.97472381591797,
+     207.5081787109375
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 61639,
+  "end": 61643,
+  "insert": "8123"
+ },
+ {
+  "op": "row",
+  "position": "end",
+  "page": 25,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     210.3271026611328,
+     173.68455505371094,
+     224.44415283203125
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     169.9339141845703,
+     291.6499328613281,
+     179.8965606689453
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     193.39112854003906,
+     114.97472381591797,
+     207.5081787109375
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-row-end",
+   "pages": 25,
+   "sha256": "cbd2c29c3f8752436375e974cdb33c641f062966d3544cbc464298c4a2e94538",
+   "downstream": [
+    25,
+    [
+     62.36199951171875,
+     210.3271026611328,
+     173.68455505371094,
+     224.44415283203125
+    ]
+   ],
+   "formula": [
+    25,
+    [
+     275.9469909667969,
+     169.9339141845703,
+     291.6499328613281,
+     179.8965606689453
+    ]
+   ],
+   "following_math": [
+    25,
+    [
+     62.36199951171875,
+     193.39112854003906,
+     114.97472381591797,
+     207.5081787109375
+    ]
+   ],
+   "previous": [
+    25,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     134.919921875,
+     151.77716064453125
+    ]
+   ]
+  },
+  "offset": 61653,
+  "end": 61653,
+  "insert": "5b & 42.12 & 12997 & 149.7 & 0.8123 \\\\\nF020-0"
+ },
+ {
+  "op": "burst",
+  "position": "middle",
+  "page": 13,
+  "length": 25,
+  "old": {
+   "source": "sky25",
+   "pages": 25,
+   "sha256": "7e183fd43fdf82ce610309d07d584cccf790f81deb97aedd5097e98d9f57baf4",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": [
+    13,
+    [
+     62.36199951171875,
+     137.6601104736328,
+     137.19140625,
+     151.77716064453125
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky25-burst-middle",
+   "pages": 25,
+   "sha256": "db874ba601f1cbf52b54f19958f771018334bbcaba19f62b87baf9823348490a",
+   "downstream": [
+    13,
+    [
+     62.36199951171875,
+     222.40211486816406,
+     173.68455505371094,
+     236.5191650390625
+    ]
+   ],
+   "formula": [
+    13,
+    [
+     275.9469909667969,
+     182.00892639160156,
+     291.6499328613281,
+     191.97157287597656
+    ]
+   ],
+   "following_math": [
+    13,
+    [
+     62.36199951171875,
+     205.4661407470703,
+     114.97472381591797,
+     219.58319091796875
+    ]
+   ],
+   "previous": null
+  },
+  "offset": 30505,
+  "end": 30505,
+  "insert": "aperture "
+ },
+ {
+  "op": "word",
+  "position": "1pp",
+  "page": 1,
+  "length": 1,
+  "old": {
+   "source": "sky1",
+   "pages": 1,
+   "sha256": "9f21db7ba2ca7dbe7b9ef33999db03fddfebe11ee3e0f7f49b32d6eea0aeb86a",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     134.9298858642578,
+     411.0671691894531
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky1-word-1pp",
+   "pages": 1,
+   "sha256": "65bca220f8308f3e81436abc246f1b101c072a6d04c1bbd3794e80dab3914cf5",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     135.1889190673828,
+     411.0671691894531
+    ]
+   ]
+  },
+  "offset": 1512,
+  "end": 1516,
+  "insert": "grey"
+ },
+ {
+  "op": "word",
+  "position": "5pp",
+  "page": 1,
+  "length": 5,
+  "old": {
+   "source": "sky5",
+   "pages": 5,
+   "sha256": "17bbfd601666ff0cc38048733449dc66f8dea0a7b5ea196ad2dad119e2d20dce",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     134.9298858642578,
+     411.0671691894531
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky5-word-5pp",
+   "pages": 5,
+   "sha256": "9015004b8f26e616b08ffb5cb630d2e911d77055a48edb50bb2e8ad0fb144ed1",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     135.1889190673828,
+     411.0671691894531
+    ]
+   ]
+  },
+  "offset": 1512,
+  "end": 1516,
+  "insert": "grey"
+ },
+ {
+  "op": "word",
+  "position": "100pp",
+  "page": 1,
+  "length": 100,
+  "old": {
+   "source": "sky100",
+   "pages": 100,
+   "sha256": "056b59f36fbee4a675fdc4bb1004ac39db3c8240017dc68e68367ccebba1da26",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     134.9298858642578,
+     411.0671691894531
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky100-word-100pp",
+   "pages": 100,
+   "sha256": "cabf261496ccc8df238150ca83b7ee9cf0bd40dc3a34da9558850294ad79405b",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     135.1889190673828,
+     411.0671691894531
+    ]
+   ]
+  },
+  "offset": 1512,
+  "end": 1516,
+  "insert": "grey"
+ },
+ {
+  "op": "word",
+  "position": "500pp",
+  "page": 1,
+  "length": 500,
+  "old": {
+   "source": "sky500",
+   "pages": 500,
+   "sha256": "3e70d4121fc7e4be7f21c663619d4d80b56a2de3695f296bb6e046133a105dbe",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     134.9298858642578,
+     411.0671691894531
+    ]
+   ]
+  },
+  "new": {
+   "source": "sky500-word-500pp",
+   "pages": 500,
+   "sha256": "80a962ccb9b499d39021ffc11baa8de1f544472bf67eed14c3dcc84eb87339f6",
+   "downstream": [
+    1,
+    [
+     62.36199951171875,
+     479.7491149902344,
+     173.68455505371094,
+     493.8661804199219
+    ]
+   ],
+   "formula": [
+    1,
+    [
+     275.9469909667969,
+     439.3559265136719,
+     291.6499328613281,
+     449.31854248046875
+    ]
+   ],
+   "following_math": [
+    1,
+    [
+     62.36199951171875,
+     462.8131103515625,
+     114.97472381591797,
+     476.93017578125
+    ]
+   ],
+   "previous": [
+    1,
+    [
+     62.36199951171875,
+     396.9501037597656,
+     135.1889190673828,
+     411.0671691894531
+    ]
+   ]
+  },
+  "offset": 1512,
+  "end": 1516,
+  "insert": "grey"
+ }
+]

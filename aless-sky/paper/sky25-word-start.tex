@@ -1,0 +1,1099 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\definecolor{sea}{HTML}{00586A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\pdfextension info {/Author (Kosei Kawaguchi) /Title (Measuring faint companions in crowded stellar fields)}
+\begin{document}
+{\color{sea}\sffamily\small SIMULATED OBSERVATIONS \hfill STELLAR PHOTOMETRY \quad / \quad RESEARCH NOTE}
+
+{\color{sea}\hrule height 1pt}
+\medskip
+
+{\LARGE\bfseries Measuring faint companions in crowded stellar fields\par}
+{\large Aperture losses and contamination in paired exposures\par}
+{\small\itshape Synthetic observing programme F17 \hfill Methods and data release}
+
+\textbf{Abstract.} A wider aperture collects more light from a faint star but also admits light from its neighbours. We simulate a pair of sources with a fixed separation and change the width of the point spread function. An eight-pixel aperture collects 99.4 percent of the isolated target flux in the sharper frame and 69.4 percent in the broader frame. We use a second extraction with a masked companion to distinguish aperture losses from contamination.
+
+{\centering\includegraphics[width=137mm]{aperture.pdf}\par}
+{\small\textbf{Figure 1.} Synthetic exposures of the same field. The cyan circle encloses the target. The dashed ring marks the background sample. The companion lies just outside the aperture.\par}
+
+{\large\bfseries 1\quad Measuring the central pair}
+
+The grey marker identifies the reference star. We estimate the sky from the surrounding annulus and retain both flux measurements.
+
+\[ d = x + b. \]
+
+The reading \(x\) is recorded before the offset is added.
+
+Downstream observations begin with an independent sky estimate.
+
+The offset is measured in units of the reference flux. A positive residual means that the companion contributed more light than the target lost outside the aperture.
+
+{\large\bfseries 2\quad Interpreting a change in seeing}
+
+In an isolated image a broad profile always reduces the flux inside a fixed aperture. In a crowded field the wings of a brighter neighbour can reverse the sign of that effect. The two panels illustrate why inspecting the image is useful even when the flux ratio appears stable.
+
+{\small\itshape Data statement. All stars and detector readings are simulated. This article is a fictional test manuscript.\par}
+
+\newpage
+
+{\color{sea}\sffamily F17 \hfill MODEL AND EXTRACTION}
+
+{\Large\bfseries 3\quad What an aperture measures}
+
+A pair of stars with constant luminosities can produce an apparent change in brightness when the width of the atmospheric blur changes. Consider an aperture centred on the fainter component. Light leaves the aperture as its profile broadens, while photons from the adjacent source enter through the same boundary. The signs of the two contributions are opposite.
+
+For a circular Gaussian the radial integral has a closed form. If the total number of electrons from the target is \(F\), the fraction inside a circle of radius \(r\) is
+\[ E(r)=\frac{1}{F}\int_0^r \frac{F}{\sigma^2}\,s\,\exp(-s^2/2\sigma^2)\,ds=1-\exp(-r^2/2\sigma^2). \]
+
+{\centering\includegraphics[width=145mm]{response.pdf}\par}
+{\small\textbf{Figure 2.} Predicted encircled energy of an isolated Gaussian source. The two dots show the fractions measured with our fixed radius. The curves differ most at small radii.\par}
+
+{\large\bfseries 3.1\quad Synthetic detector frames}
+
+We placed the target at column 240 and row 180 of a 480 by 360 pixel detector. Its companion lies fourteen columns to the right and six rows below it. We added field stars outside a central exclusion region, keeping their positions and intensities fixed across exposures. Each pixel received a Poisson draw from its expected count and an independent Gaussian read error.
+
+The target supplies 16,000 electrons and the companion supplies 38,000. The sky contributes about 45 electrons per pixel near the target. These choices place the faint source well above the read noise while allowing the companion to affect the outer aperture.
+
+{\large\bfseries 3.2\quad A matched comparison}
+
+We compare the fixed aperture with the same extraction after subtracting a smooth companion model. Subtraction uses the known injected profile in this controlled experiment. A real observation would require an estimate from unsaturated stars in the field, introducing an additional source of uncertainty.
+
+The model integral is continuous. Differences between the ideal curve and discrete pixel sums at small radii arise even when the detector has no noise. We therefore report the aperture radius together with every recovery estimate.
+
+\newpage
+
+{\color{sea}\sffamily F17 \hfill RESULTS}
+
+{\Large\bfseries 4\quad Separating loss from contamination}
+
+The nominal eight-pixel aperture nearly encloses the sharp target. The broader profile places almost a third of the light beyond the same boundary. An increase in radius recovers that light but brings the aperture closer to the centre of the companion.
+
+\textbf{Table 1.} Predicted fractions in the isolated-source model. Each column gives a Gaussian width in pixels. These values precede noise injection.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Radius (px) & 2.5 & 3.2 & 4.1 & 5.2 \\ \midrule
+3 & 0.5132 & 0.3556 & 0.2349 & 0.1533 \\
+4 & 0.7220 & 0.5422 & 0.3787 & 0.2561 \\
+5 & 0.8647 & 0.7050 & 0.5246 & 0.3702 \\
+6 & 0.9439 & 0.8276 & 0.6573 & 0.4861 \\
+7 & 0.9802 & 0.9086 & 0.7672 & 0.5959 \\
+8 & 0.9940 & 0.9561 & 0.8510 & 0.6938 \\
+9 & 0.9985 & 0.9808 & 0.9101 & 0.7764 \\
+10 & 0.9997 & 0.9924 & 0.9489 & 0.8426 \\
+12 & 1.0000 & 0.9991 & 0.9862 & 0.9302 \\
+14 & 1.0000 & 0.9999 & 0.9971 & 0.9733 \\
+16 & 1.0000 & 1.0000 & 0.9995 & 0.9912 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries 4.1\quad Broad profiles near a close companion}
+
+In the sharper frame the target and companion have distinct cores. The broad frame has a saddle that is difficult to locate by eye. The same aperture can therefore select the correct peak in one image and a blend in the other. We avoid recentering on the brightest pixel in the broad frame.
+
+{\centering\includegraphics[width=60mm]{sharp.png}\hspace{5mm}\includegraphics[width=60mm]{blurred.png}\par}
+{\small\textbf{Figure 3.} Unannotated detector cutouts with identical intensity limits. The apparent change in the central pair is produced by the profile width alone. Noise is drawn separately for each detector image.\par}
+
+{\large\bfseries 4.2\quad A diagnostic for blended measurements}
+
+If the measured flux rises as the image broadens, aperture loss alone cannot explain the observation. In that case we inspect the residual after subtracting the companion and compare the inferred flux with the continuous prediction. A residual that changes sign with separation is evidence for leakage across the aperture boundary.
+
+\newpage
+
+{\color{sea}\sffamily F17 \hfill UNCERTAINTY}
+
+{\Large\bfseries 5\quad Uncertainty in a single exposure}
+
+A background-subtracted count combines photon noise with fluctuations from the readout. Even a perfect model of the mean sky leaves a random term inside the aperture. The area therefore enters the error twice in practice, through the number of contributing pixels and through the uncertainty of an estimated background.
+
+For the supplementary calculations the background level is known. Writing \(S\) for the mean sky per pixel, \(R\) for read noise and \(A\) for aperture area, we use
+\[ V = F E(r)+A(S+R^2), \qquad A=\pi r^2. \]
+
+The expression describes the scatter expected after perfect removal of the companion in a target-only simulation. It omits photon noise from the neighbour. This distinction matters most at small separation, where the companion contributes many photons even if its mean profile is known exactly.
+
+{\large\bfseries 5.1\quad Sensitivity to extraction radius}
+
+A larger radius increases the fraction of source light included in a measurement. Once the aperture extends past the bright core, the added source flux becomes small while the variance from the sky continues to grow. For a fixed background, maximizing the ratio of expected source counts to their standard deviation gives a practical starting radius.
+
+\textbf{Table 2.} Illustrative errors in electrons for an isolated sharp target at a sky level of 45 electrons per pixel. Area is expressed in square pixels.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Radius & Area & Signal & Error & Signal/error \\ \midrule
+3 & 28.3 & 8212 & 98.7 & 83.2 \\
+4 & 50.3 & 11551 & 119.4 & 96.7 \\
+5 & 78.5 & 13835 & 134.4 & 102.9 \\
+6 & 113.1 & 15102 & 145.6 & 103.7 \\
+7 & 153.9 & 15683 & 154.9 & 101.2 \\
+8 & 201.1 & 15904 & 163.6 & 97.2 \\
+10 & 314.2 & 15995 & 181.5 & 88.1 \\
+12 & 452.4 & 16000 & 201.1 & 79.6 \\
+14 & 615.8 & 16000 & 221.9 & 72.1 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries 5.2\quad Repeated measurements}
+
+We generated a new background and a new aperture sum for each row of the catalogue. Rows in one set share a width and a separation. They describe repeated measurements of a specified scene. Changing the random seed alters the noise realization without altering the analytical recovery fraction.
+
+The simulated scatter is a lower bound for an observing programme that estimates its own companion profile. Correlated atmospheric errors would also limit the improvement obtained by averaging consecutive exposures.
+
+\newpage
+
+{\color{sea}\sffamily F17 \hfill DISCUSSION}
+
+{\Large\bfseries 6\quad Choosing a comparison measurement}
+
+The paired frames reveal two different ways in which a measurement can look reliable. In the first, a sufficiently wide aperture captures almost the entire target and receives negligible flux from other sources. In the second, a loss of target light happens to cancel light arriving from a neighbour. Only the first situation is robust to a small change in seeing.
+
+{\large\bfseries 6.1\quad Where the model applies}
+
+An isolated Gaussian has no extended scattering halo. A telescope with broad wings would put more target light beyond our chosen radius, making the difference between sharp and blurred images depend on the outer profile. The detector model also lacks charge transfer trails and saturation. Neither effect can be diagnosed from aperture sums alone.
+
+Centroid error is especially important for close pairs. Replacing a fitted position with the location of the brightest pixel can move the aperture toward the companion. Measuring both profiles at positions obtained from a common reference frame isolates the effect of changing image width.
+
+{\large\bfseries 6.2\quad Reconstructing the experiment}
+
+The first figure shows the two detector images on an inverse hyperbolic sine scale. All quantitative calculations use linear counts. The central aperture has a radius of eight pixels, and the annulus extends from 24 to 34 pixels. The inner radius is large enough to keep the centre of the companion outside the sky sample.
+
+For the isolated-source comparison, evaluate the radial integral at the desired width. Multiply by the injected target flux, add the sky and read variance in quadrature, then draw a Gaussian approximation to the aperture sum. The catalogue records both that draw and its expected uncertainty.
+
+{\large\bfseries 7\quad Conclusions}
+
+The reduction in enclosed flux between the two simulated widths is about thirty percentage points. A fixed aperture can therefore report a substantial change even when the intrinsic target is constant. Inspecting the neighbouring profile and repeating the measurement with a second aperture provides a way to recognize this failure.
+
+{\large\bfseries Data availability}
+
+The accompanying source package contains the two synthetic detector frames, the vector drawings and a deterministic generator. The optional supplementary catalogue reports repeated noise realizations for different input configurations. Every catalogue sheet is self-contained so that a particular exposure can be reconstructed from its printed seed.
+
+{\small\itshape This fictional study was prepared as a typesetting benchmark. It contains no astronomical observations of real objects.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 001}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 001 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 10 pixels apart. We use a Gaussian width of 2.5 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S1.} Independent aperture sums for field 001. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F001-01 & 44.74 & 15826 & 163.4 & 0.9891 \\
+F001-02 & 43.68 & 16142 & 162.8 & 1.0089 \\
+F001-03 & 42.84 & 16064 & 162.3 & 1.0040 \\
+F001-04 & 44.64 & 15924 & 163.4 & 0.9953 \\
+F001-05 & 40.87 & 15842 & 161.0 & 0.9901 \\
+F001-06 & 45.78 & 15997 & 164.1 & 0.9998 \\
+F001-07 & 45.71 & 16076 & 164.0 & 1.0047 \\
+F001-08 & 45.38 & 15588 & 163.8 & 0.9742 \\
+F001-09 & 46.81 & 16048 & 164.7 & 1.0030 \\
+F001-10 & 41.24 & 15944 & 161.3 & 0.9965 \\
+F001-11 & 41.23 & 15752 & 161.3 & 0.9845 \\
+F001-12 & 46.59 & 16024 & 164.6 & 1.0015 \\
+F001-13 & 41.85 & 15701 & 161.6 & 0.9813 \\
+F001-14 & 39.38 & 16169 & 160.1 & 1.0105 \\
+F001-15 & 39.14 & 16179 & 159.9 & 1.0112 \\
+F001-16 & 45.84 & 15956 & 164.1 & 0.9973 \\
+F001-17 & 44.38 & 15963 & 163.2 & 0.9977 \\
+F001-18 & 40.27 & 16160 & 160.7 & 1.0100 \\
+F001-19 & 46.12 & 16199 & 164.3 & 1.0124 \\
+F001-20 & 40.36 & 15904 & 160.7 & 0.9940 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.9983. The isolated-source model predicts 0.9940. The observed range extends from 0.9742 to 1.0124. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 307 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 08. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/001. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 002}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 002 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 10 pixels apart. We use a Gaussian width of 3.2 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S2.} Independent aperture sums for field 002. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F002-01 & 40.69 & 15443 & 159.0 & 0.9652 \\
+F002-02 & 46.21 & 15265 & 162.5 & 0.9541 \\
+F002-03 & 41.41 & 15006 & 159.5 & 0.9379 \\
+F002-04 & 47.21 & 15424 & 163.1 & 0.9640 \\
+F002-05 & 46.99 & 15206 & 163.0 & 0.9503 \\
+F002-06 & 44.06 & 15339 & 161.1 & 0.9587 \\
+F002-07 & 39.79 & 15410 & 158.4 & 0.9631 \\
+F002-08 & 44.64 & 15338 & 161.5 & 0.9587 \\
+F002-09 & 45.17 & 15078 & 161.8 & 0.9423 \\
+F002-10 & 42.76 & 15333 & 160.3 & 0.9583 \\
+F002-11 & 47.20 & 15093 & 163.1 & 0.9433 \\
+F002-12 & 41.25 & 15337 & 159.4 & 0.9586 \\
+F002-13 & 42.61 & 15312 & 160.2 & 0.9570 \\
+F002-14 & 41.47 & 15107 & 159.5 & 0.9442 \\
+F002-15 & 40.70 & 15458 & 159.0 & 0.9661 \\
+F002-16 & 42.02 & 15238 & 159.9 & 0.9524 \\
+F002-17 & 43.53 & 15246 & 160.8 & 0.9529 \\
+F002-18 & 41.35 & 15122 & 159.4 & 0.9451 \\
+F002-19 & 42.15 & 15478 & 159.9 & 0.9674 \\
+F002-20 & 44.04 & 15402 & 161.1 & 0.9626 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.9551. The isolated-source model predicts 0.9561. The observed range extends from 0.9379 to 0.9674. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 308 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 03. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/002. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 003}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 003 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 10 pixels apart. We use a Gaussian width of 4.1 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S3.} Independent aperture sums for field 003. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F003-01 & 39.57 & 13717 & 152.9 & 0.8573 \\
+F003-02 & 47.06 & 13616 & 157.8 & 0.8510 \\
+F003-03 & 40.83 & 13580 & 153.7 & 0.8487 \\
+F003-04 & 43.47 & 13354 & 155.4 & 0.8346 \\
+F003-05 & 40.64 & 13760 & 153.6 & 0.8600 \\
+F003-06 & 42.66 & 13216 & 154.9 & 0.8260 \\
+F003-07 & 43.89 & 13787 & 155.7 & 0.8617 \\
+F003-08 & 44.54 & 13773 & 156.1 & 0.8608 \\
+F003-09 & 39.22 & 13639 & 152.7 & 0.8525 \\
+F003-10 & 39.78 & 13411 & 153.0 & 0.8382 \\
+F003-11 & 39.21 & 13982 & 152.7 & 0.8739 \\
+F003-12 & 46.22 & 13622 & 157.2 & 0.8514 \\
+F003-13 & 46.42 & 13523 & 157.3 & 0.8452 \\
+F003-14 & 39.58 & 13611 & 152.9 & 0.8507 \\
+F003-15 & 43.14 & 13649 & 155.2 & 0.8530 \\
+F003-16 & 40.44 & 13468 & 153.5 & 0.8417 \\
+F003-17 & 42.95 & 13264 & 155.1 & 0.8290 \\
+F003-18 & 40.68 & 13555 & 153.6 & 0.8472 \\
+F003-19 & 42.90 & 13505 & 155.1 & 0.8441 \\
+F003-20 & 40.68 & 13859 & 153.6 & 0.8662 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.8497. The isolated-source model predicts 0.8510. The observed range extends from 0.8260 to 0.8739. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 309 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 06. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/003. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 004}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 004 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 10 pixels apart. We use a Gaussian width of 5.2 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S4.} Independent aperture sums for field 004. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F004-01 & 43.96 & 11143 & 147.5 & 0.6964 \\
+F004-02 & 41.58 & 11205 & 145.8 & 0.7003 \\
+F004-03 & 44.29 & 11222 & 147.7 & 0.7014 \\
+F004-04 & 46.11 & 10966 & 148.9 & 0.6854 \\
+F004-05 & 41.83 & 10888 & 146.0 & 0.6805 \\
+F004-06 & 46.64 & 11216 & 149.3 & 0.7010 \\
+F004-07 & 40.45 & 11076 & 145.1 & 0.6922 \\
+F004-08 & 40.93 & 11176 & 145.4 & 0.6985 \\
+F004-09 & 44.77 & 11222 & 148.0 & 0.7014 \\
+F004-10 & 46.45 & 11299 & 149.2 & 0.7062 \\
+F004-11 & 47.62 & 10997 & 150.0 & 0.6873 \\
+F004-12 & 41.77 & 10941 & 146.0 & 0.6838 \\
+F004-13 & 45.14 & 11016 & 148.3 & 0.6885 \\
+F004-14 & 43.24 & 11189 & 147.0 & 0.6993 \\
+F004-15 & 39.84 & 11161 & 144.6 & 0.6975 \\
+F004-16 & 46.12 & 11121 & 148.9 & 0.6951 \\
+F004-17 & 47.29 & 10852 & 149.7 & 0.6782 \\
+F004-18 & 45.55 & 11136 & 148.6 & 0.6960 \\
+F004-19 & 42.70 & 11136 & 146.6 & 0.6960 \\
+F004-20 & 44.35 & 10987 & 147.7 & 0.6867 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.6936. The isolated-source model predicts 0.6938. The observed range extends from 0.6782 to 0.7062. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 310 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 17. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/004. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 005}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 005 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 11 pixels apart. We use a Gaussian width of 2.5 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S5.} Independent aperture sums for field 005. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F005-01 & 46.38 & 15902 & 164.4 & 0.9938 \\
+F005-02 & 42.92 & 15967 & 162.3 & 0.9979 \\
+F005-03 & 47.74 & 16023 & 165.3 & 1.0014 \\
+F005-04 & 43.80 & 16075 & 162.8 & 1.0047 \\
+F005-05 & 41.04 & 15844 & 161.1 & 0.9903 \\
+F005-06 & 45.68 & 16031 & 164.0 & 1.0020 \\
+F005-07 & 44.56 & 15874 & 163.3 & 0.9921 \\
+F005-08 & 41.60 & 15656 & 161.5 & 0.9785 \\
+F005-09 & 46.67 & 15703 & 164.6 & 0.9814 \\
+F005-10 & 41.36 & 15806 & 161.3 & 0.9879 \\
+F005-11 & 41.78 & 16147 & 161.6 & 1.0092 \\
+F005-12 & 47.23 & 15761 & 165.0 & 0.9851 \\
+F005-13 & 41.34 & 16169 & 161.3 & 1.0106 \\
+F005-14 & 47.93 & 16165 & 165.4 & 1.0103 \\
+F005-15 & 46.08 & 15694 & 164.3 & 0.9808 \\
+F005-16 & 39.92 & 15863 & 160.4 & 0.9914 \\
+F005-17 & 40.91 & 15918 & 161.1 & 0.9949 \\
+F005-18 & 42.95 & 15852 & 162.3 & 0.9907 \\
+F005-19 & 45.57 & 15878 & 163.9 & 0.9924 \\
+F005-20 & 39.80 & 15883 & 160.4 & 0.9927 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.9944. The isolated-source model predicts 0.9940. The observed range extends from 0.9785 to 1.0106. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 311 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 08. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/005. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 006}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 006 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 11 pixels apart. We use a Gaussian width of 3.2 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S6.} Independent aperture sums for field 006. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F006-01 & 44.85 & 15274 & 161.6 & 0.9546 \\
+F006-02 & 40.33 & 15263 & 158.8 & 0.9539 \\
+F006-03 & 47.74 & 15385 & 163.4 & 0.9616 \\
+F006-04 & 42.97 & 15526 & 160.5 & 0.9704 \\
+F006-05 & 47.70 & 15242 & 163.4 & 0.9527 \\
+F006-06 & 40.38 & 15164 & 158.8 & 0.9478 \\
+F006-07 & 41.87 & 15627 & 159.8 & 0.9767 \\
+F006-08 & 45.88 & 14871 & 162.3 & 0.9295 \\
+F006-09 & 40.47 & 15274 & 158.9 & 0.9546 \\
+F006-10 & 46.19 & 15175 & 162.5 & 0.9485 \\
+F006-11 & 41.48 & 15326 & 159.5 & 0.9579 \\
+F006-12 & 47.21 & 15396 & 163.1 & 0.9622 \\
+F006-13 & 41.14 & 15359 & 159.3 & 0.9599 \\
+F006-14 & 41.78 & 15358 & 159.7 & 0.9599 \\
+F006-15 & 43.00 & 15381 & 160.5 & 0.9613 \\
+F006-16 & 47.96 & 15513 & 163.6 & 0.9696 \\
+F006-17 & 46.43 & 15261 & 162.6 & 0.9538 \\
+F006-18 & 44.79 & 15206 & 161.6 & 0.9504 \\
+F006-19 & 44.38 & 15403 & 161.3 & 0.9627 \\
+F006-20 & 40.78 & 15589 & 159.1 & 0.9743 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.9581. The isolated-source model predicts 0.9561. The observed range extends from 0.9295 to 0.9767. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 312 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 08. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/006. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 007}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 007 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 11 pixels apart. We use a Gaussian width of 4.1 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S7.} Independent aperture sums for field 007. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F007-01 & 44.08 & 13777 & 155.8 & 0.8611 \\
+F007-02 & 46.85 & 13584 & 157.6 & 0.8490 \\
+F007-03 & 40.74 & 13706 & 153.7 & 0.8566 \\
+F007-04 & 39.18 & 13725 & 152.7 & 0.8578 \\
+F007-05 & 43.03 & 13448 & 155.2 & 0.8405 \\
+F007-06 & 47.09 & 13735 & 157.8 & 0.8584 \\
+F007-07 & 40.16 & 13647 & 153.3 & 0.8529 \\
+F007-08 & 44.65 & 13797 & 156.2 & 0.8623 \\
+F007-09 & 40.78 & 13509 & 153.7 & 0.8443 \\
+F007-10 & 42.03 & 13601 & 154.5 & 0.8500 \\
+F007-11 & 40.70 & 13574 & 153.6 & 0.8484 \\
+F007-12 & 45.79 & 13794 & 156.9 & 0.8621 \\
+F007-13 & 45.73 & 13625 & 156.9 & 0.8515 \\
+F007-14 & 39.71 & 13608 & 153.0 & 0.8505 \\
+F007-15 & 43.42 & 13683 & 155.4 & 0.8552 \\
+F007-16 & 43.63 & 14121 & 155.6 & 0.8826 \\
+F007-17 & 47.52 & 13778 & 158.0 & 0.8611 \\
+F007-18 & 39.39 & 13346 & 152.8 & 0.8341 \\
+F007-19 & 46.80 & 13620 & 157.6 & 0.8513 \\
+F007-20 & 46.03 & 13566 & 157.1 & 0.8479 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.8539. The isolated-source model predicts 0.8510. The observed range extends from 0.8341 to 0.8826. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 313 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 18. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/007. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 008}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 008 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 11 pixels apart. We use a Gaussian width of 5.2 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+The blue marker identifies the reference star. The comparison exposure was taken at the same detector position as the target.
+
+\[ d = x + b. \]
+
+The reading \(x\) is recorded before the offset is added.
+
+Downstream observations begin with an independent sky estimate.
+
+The offset is measured in units of the reference flux. A positive residual means that the companion contributed more light than the target lost outside the aperture.
+
+\textbf{Table S8.} Independent aperture sums for field 008. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F008-01 & 40.77 & 11108 & 145.3 & 0.6943 \\
+F008-02 & 44.65 & 11107 & 147.9 & 0.6942 \\
+F008-03 & 41.11 & 11148 & 145.5 & 0.6968 \\
+F008-04 & 43.05 & 11279 & 146.9 & 0.7049 \\
+F008-05 & 44.70 & 11131 & 148.0 & 0.6957 \\
+F008-06 & 41.19 & 11163 & 145.6 & 0.6977 \\
+F008-07 & 39.25 & 11109 & 144.2 & 0.6943 \\
+F008-08 & 40.88 & 11212 & 145.4 & 0.7007 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 8 exposures is 0.6973. The isolated-source model predicts 0.6938. The observed range extends from 0.6942 to 0.7049. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 314 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 009}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 009 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 12 pixels apart. We use a Gaussian width of 2.5 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S9.} Independent aperture sums for field 009. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F009-01 & 42.69 & 15880 & 162.2 & 0.9925 \\
+F009-02 & 44.26 & 15919 & 163.1 & 0.9949 \\
+F009-03 & 39.45 & 15972 & 160.1 & 0.9983 \\
+F009-04 & 45.08 & 16008 & 163.6 & 1.0005 \\
+F009-05 & 39.85 & 15973 & 160.4 & 0.9983 \\
+F009-06 & 40.78 & 15915 & 161.0 & 0.9947 \\
+F009-07 & 43.51 & 15968 & 162.7 & 0.9980 \\
+F009-08 & 44.85 & 15867 & 163.5 & 0.9917 \\
+F009-09 & 46.15 & 15773 & 164.3 & 0.9858 \\
+F009-10 & 39.33 & 16007 & 160.1 & 1.0005 \\
+F009-11 & 43.10 & 15742 & 162.4 & 0.9839 \\
+F009-12 & 39.38 & 15699 & 160.1 & 0.9812 \\
+F009-13 & 46.60 & 15824 & 164.6 & 0.9890 \\
+F009-14 & 41.03 & 15880 & 161.1 & 0.9925 \\
+F009-15 & 39.10 & 15884 & 159.9 & 0.9927 \\
+F009-16 & 39.89 & 15991 & 160.4 & 0.9994 \\
+F009-17 & 44.98 & 16054 & 163.6 & 1.0034 \\
+F009-18 & 47.94 & 15924 & 165.4 & 0.9953 \\
+F009-19 & 46.42 & 15900 & 164.5 & 0.9937 \\
+F009-20 & 46.11 & 15926 & 164.3 & 0.9953 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.9941. The isolated-source model predicts 0.9940. The observed range extends from 0.9812 to 1.0034. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 315 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 12. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/009. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 010}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 010 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 12 pixels apart. We use a Gaussian width of 3.2 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S10.} Independent aperture sums for field 010. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F010-01 & 39.24 & 15321 & 158.1 & 0.9576 \\
+F010-02 & 41.87 & 15288 & 159.8 & 0.9555 \\
+F010-03 & 46.25 & 15342 & 162.5 & 0.9589 \\
+F010-04 & 43.37 & 15191 & 160.7 & 0.9495 \\
+F010-05 & 39.10 & 15120 & 158.0 & 0.9450 \\
+F010-06 & 47.47 & 15262 & 163.3 & 0.9539 \\
+F010-07 & 44.70 & 15335 & 161.5 & 0.9584 \\
+F010-08 & 40.35 & 15604 & 158.8 & 0.9753 \\
+F010-09 & 41.95 & 15475 & 159.8 & 0.9672 \\
+F010-10 & 45.19 & 15207 & 161.8 & 0.9505 \\
+F010-11 & 44.94 & 15126 & 161.7 & 0.9454 \\
+F010-12 & 44.85 & 15324 & 161.6 & 0.9578 \\
+F010-13 & 39.36 & 15417 & 158.2 & 0.9636 \\
+F010-14 & 42.44 & 15468 & 160.1 & 0.9667 \\
+F010-15 & 42.04 & 14949 & 159.9 & 0.9343 \\
+F010-16 & 42.95 & 15247 & 160.4 & 0.9529 \\
+F010-17 & 44.61 & 15108 & 161.5 & 0.9443 \\
+F010-18 & 46.11 & 15006 & 162.4 & 0.9379 \\
+F010-19 & 43.01 & 15228 & 160.5 & 0.9518 \\
+F010-20 & 42.99 & 15485 & 160.5 & 0.9678 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.9547. The isolated-source model predicts 0.9561. The observed range extends from 0.9343 to 0.9753. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 316 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 15. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/010. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 011}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 011 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 12 pixels apart. We use a Gaussian width of 4.1 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S11.} Independent aperture sums for field 011. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F011-01 & 43.16 & 13573 & 155.3 & 0.8483 \\
+F011-02 & 40.80 & 13470 & 153.7 & 0.8419 \\
+F011-03 & 44.01 & 13570 & 155.8 & 0.8481 \\
+F011-04 & 41.57 & 13456 & 154.2 & 0.8410 \\
+F011-05 & 41.95 & 13606 & 154.5 & 0.8504 \\
+F011-06 & 46.62 & 13798 & 157.5 & 0.8623 \\
+F011-07 & 47.30 & 13666 & 157.9 & 0.8541 \\
+F011-08 & 43.51 & 13586 & 155.5 & 0.8491 \\
+F011-09 & 45.42 & 13526 & 156.7 & 0.8454 \\
+F011-10 & 40.77 & 13710 & 153.7 & 0.8569 \\
+F011-11 & 39.19 & 13865 & 152.7 & 0.8665 \\
+F011-12 & 45.91 & 13560 & 157.0 & 0.8475 \\
+F011-13 & 45.93 & 13658 & 157.0 & 0.8536 \\
+F011-14 & 39.33 & 13569 & 152.7 & 0.8481 \\
+F011-15 & 40.45 & 13457 & 153.5 & 0.8411 \\
+F011-16 & 46.41 & 13505 & 157.3 & 0.8441 \\
+F011-17 & 41.26 & 13729 & 154.0 & 0.8581 \\
+F011-18 & 40.73 & 13700 & 153.7 & 0.8562 \\
+F011-19 & 45.81 & 13911 & 157.0 & 0.8694 \\
+F011-20 & 42.21 & 13779 & 154.6 & 0.8612 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.8522. The isolated-source model predicts 0.8510. The observed range extends from 0.8410 to 0.8694. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 317 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 04. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/011. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 012}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 012 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 12 pixels apart. We use a Gaussian width of 5.2 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S12.} Independent aperture sums for field 012. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F012-01 & 45.29 & 11244 & 148.4 & 0.7028 \\
+F012-02 & 42.78 & 11143 & 146.7 & 0.6965 \\
+F012-03 & 44.60 & 11021 & 147.9 & 0.6888 \\
+F012-04 & 45.36 & 10968 & 148.4 & 0.6855 \\
+F012-05 & 42.38 & 11094 & 146.4 & 0.6934 \\
+F012-06 & 42.68 & 11004 & 146.6 & 0.6878 \\
+F012-07 & 40.48 & 11370 & 145.1 & 0.7106 \\
+F012-08 & 39.82 & 11063 & 144.6 & 0.6914 \\
+F012-09 & 45.26 & 11007 & 148.4 & 0.6879 \\
+F012-10 & 39.01 & 11231 & 144.1 & 0.7019 \\
+F012-11 & 42.91 & 11152 & 146.8 & 0.6970 \\
+F012-12 & 43.56 & 11073 & 147.2 & 0.6920 \\
+F012-13 & 42.12 & 11247 & 146.2 & 0.7029 \\
+F012-14 & 45.13 & 11267 & 148.3 & 0.7042 \\
+F012-15 & 41.23 & 11362 & 145.6 & 0.7101 \\
+F012-16 & 39.34 & 10985 & 144.3 & 0.6866 \\
+F012-17 & 39.68 & 11278 & 144.5 & 0.7049 \\
+F012-18 & 39.78 & 11344 & 144.6 & 0.7090 \\
+F012-19 & 45.51 & 11106 & 148.5 & 0.6941 \\
+F012-20 & 42.05 & 11320 & 146.2 & 0.7075 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.6977. The isolated-source model predicts 0.6938. The observed range extends from 0.6855 to 0.7106. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 318 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 04. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/012. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 013}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 013 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 13 pixels apart. We use a Gaussian width of 2.5 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S13.} Independent aperture sums for field 013. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F013-01 & 40.60 & 16152 & 160.9 & 1.0095 \\
+F013-02 & 43.84 & 15764 & 162.9 & 0.9852 \\
+F013-03 & 44.50 & 15719 & 163.3 & 0.9824 \\
+F013-04 & 40.95 & 15773 & 161.1 & 0.9858 \\
+F013-05 & 45.68 & 16095 & 164.0 & 1.0059 \\
+F013-06 & 47.36 & 16064 & 165.0 & 1.0040 \\
+F013-07 & 47.51 & 15948 & 165.1 & 0.9968 \\
+F013-08 & 40.58 & 15691 & 160.9 & 0.9807 \\
+F013-09 & 45.68 & 16025 & 164.0 & 1.0016 \\
+F013-10 & 44.28 & 16292 & 163.1 & 1.0183 \\
+F013-11 & 44.42 & 16093 & 163.2 & 1.0058 \\
+F013-12 & 47.51 & 15906 & 165.1 & 0.9941 \\
+F013-13 & 43.49 & 15790 & 162.7 & 0.9869 \\
+F013-14 & 47.36 & 16024 & 165.0 & 1.0015 \\
+F013-15 & 39.47 & 15437 & 160.2 & 0.9648 \\
+F013-16 & 43.20 & 15898 & 162.5 & 0.9936 \\
+F013-17 & 40.71 & 15822 & 160.9 & 0.9889 \\
+F013-18 & 43.95 & 15972 & 162.9 & 0.9983 \\
+F013-19 & 45.43 & 15974 & 163.9 & 0.9984 \\
+F013-20 & 44.03 & 16009 & 163.0 & 1.0005 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.9951. The isolated-source model predicts 0.9940. The observed range extends from 0.9648 to 1.0183. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 319 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 15. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/013. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 014}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 014 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 13 pixels apart. We use a Gaussian width of 3.2 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S14.} Independent aperture sums for field 014. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F014-01 & 43.01 & 15179 & 160.5 & 0.9487 \\
+F014-02 & 41.90 & 15172 & 159.8 & 0.9483 \\
+F014-03 & 42.77 & 15459 & 160.3 & 0.9662 \\
+F014-04 & 46.08 & 15402 & 162.4 & 0.9626 \\
+F014-05 & 42.21 & 15151 & 160.0 & 0.9469 \\
+F014-06 & 43.32 & 15153 & 160.7 & 0.9471 \\
+F014-07 & 40.54 & 15112 & 158.9 & 0.9445 \\
+F014-08 & 39.21 & 15320 & 158.1 & 0.9575 \\
+F014-09 & 46.72 & 15279 & 162.8 & 0.9549 \\
+F014-10 & 41.29 & 15074 & 159.4 & 0.9421 \\
+F014-11 & 44.69 & 15407 & 161.5 & 0.9629 \\
+F014-12 & 47.05 & 15156 & 163.0 & 0.9473 \\
+F014-13 & 46.50 & 15379 & 162.7 & 0.9612 \\
+F014-14 & 39.76 & 15439 & 158.4 & 0.9649 \\
+F014-15 & 44.06 & 15167 & 161.1 & 0.9479 \\
+F014-16 & 42.42 & 15167 & 160.1 & 0.9480 \\
+F014-17 & 43.09 & 15435 & 160.5 & 0.9647 \\
+F014-18 & 44.61 & 15681 & 161.5 & 0.9801 \\
+F014-19 & 47.10 & 15180 & 163.0 & 0.9487 \\
+F014-20 & 40.55 & 15408 & 158.9 & 0.9630 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.9554. The isolated-source model predicts 0.9561. The observed range extends from 0.9421 to 0.9801. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 320 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 10. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/014. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 015}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 015 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 13 pixels apart. We use a Gaussian width of 4.1 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S15.} Independent aperture sums for field 015. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F015-01 & 41.48 & 13755 & 154.2 & 0.8597 \\
+F015-02 & 42.98 & 13757 & 155.1 & 0.8598 \\
+F015-03 & 47.67 & 13982 & 158.1 & 0.8739 \\
+F015-04 & 43.09 & 13570 & 155.2 & 0.8481 \\
+F015-05 & 45.93 & 13532 & 157.0 & 0.8457 \\
+F015-06 & 41.02 & 13477 & 153.9 & 0.8423 \\
+F015-07 & 45.87 & 13955 & 157.0 & 0.8722 \\
+F015-08 & 47.29 & 13384 & 157.9 & 0.8365 \\
+F015-09 & 47.27 & 13820 & 157.9 & 0.8637 \\
+F015-10 & 47.70 & 13658 & 158.2 & 0.8536 \\
+F015-11 & 43.41 & 13723 & 155.4 & 0.8577 \\
+F015-12 & 47.60 & 13593 & 158.1 & 0.8496 \\
+F015-13 & 45.46 & 13899 & 156.7 & 0.8687 \\
+F015-14 & 42.09 & 13604 & 154.6 & 0.8502 \\
+F015-15 & 41.27 & 13569 & 154.0 & 0.8481 \\
+F015-16 & 46.56 & 13255 & 157.4 & 0.8284 \\
+F015-17 & 40.69 & 13751 & 153.6 & 0.8595 \\
+F015-18 & 43.87 & 13544 & 155.7 & 0.8465 \\
+F015-19 & 47.38 & 13630 & 158.0 & 0.8519 \\
+F015-20 & 41.52 & 13517 & 154.2 & 0.8448 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.8530. The isolated-source model predicts 0.8510. The observed range extends from 0.8284 to 0.8739. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 321 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 16. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/015. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 016}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 016 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 13 pixels apart. We use a Gaussian width of 5.2 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S16.} Independent aperture sums for field 016. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F016-01 & 46.86 & 11161 & 149.4 & 0.6976 \\
+F016-02 & 39.58 & 10962 & 144.5 & 0.6851 \\
+F016-03 & 41.55 & 11185 & 145.8 & 0.6991 \\
+F016-04 & 40.68 & 11096 & 145.2 & 0.6935 \\
+F016-05 & 43.91 & 11138 & 147.4 & 0.6961 \\
+F016-06 & 41.09 & 11003 & 145.5 & 0.6877 \\
+F016-07 & 40.84 & 11169 & 145.3 & 0.6981 \\
+F016-08 & 46.64 & 10979 & 149.3 & 0.6862 \\
+F016-09 & 43.25 & 10900 & 147.0 & 0.6812 \\
+F016-10 & 47.04 & 10870 & 149.6 & 0.6794 \\
+F016-11 & 43.08 & 11143 & 146.9 & 0.6964 \\
+F016-12 & 45.80 & 10984 & 148.7 & 0.6865 \\
+F016-13 & 46.22 & 11177 & 149.0 & 0.6986 \\
+F016-14 & 45.99 & 10846 & 148.9 & 0.6778 \\
+F016-15 & 47.61 & 11161 & 149.9 & 0.6976 \\
+F016-16 & 40.17 & 10914 & 144.9 & 0.6821 \\
+F016-17 & 41.05 & 11073 & 145.5 & 0.6921 \\
+F016-18 & 39.22 & 10747 & 144.2 & 0.6717 \\
+F016-19 & 41.49 & 11074 & 145.8 & 0.6921 \\
+F016-20 & 43.63 & 10947 & 147.2 & 0.6842 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.6892. The isolated-source model predicts 0.6938. The observed range extends from 0.6717 to 0.6991. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 322 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 18. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/016. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 017}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 017 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 14 pixels apart. We use a Gaussian width of 2.5 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S17.} Independent aperture sums for field 017. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F017-01 & 45.60 & 15891 & 164.0 & 0.9932 \\
+F017-02 & 41.77 & 15818 & 161.6 & 0.9886 \\
+F017-03 & 43.89 & 15729 & 162.9 & 0.9831 \\
+F017-04 & 47.68 & 15600 & 165.2 & 0.9750 \\
+F017-05 & 41.89 & 15957 & 161.7 & 0.9973 \\
+F017-06 & 40.85 & 15745 & 161.0 & 0.9841 \\
+F017-07 & 39.29 & 15894 & 160.0 & 0.9934 \\
+F017-08 & 39.56 & 16166 & 160.2 & 1.0103 \\
+F017-09 & 42.74 & 15889 & 162.2 & 0.9931 \\
+F017-10 & 39.20 & 15995 & 160.0 & 0.9997 \\
+F017-11 & 40.54 & 15693 & 160.8 & 0.9808 \\
+F017-12 & 40.73 & 15858 & 160.9 & 0.9911 \\
+F017-13 & 45.74 & 16410 & 164.0 & 1.0256 \\
+F017-14 & 39.92 & 15895 & 160.4 & 0.9935 \\
+F017-15 & 41.43 & 16145 & 161.4 & 1.0091 \\
+F017-16 & 43.09 & 16049 & 162.4 & 1.0030 \\
+F017-17 & 40.70 & 15789 & 160.9 & 0.9868 \\
+F017-18 & 42.26 & 16004 & 161.9 & 1.0002 \\
+F017-19 & 40.16 & 16106 & 160.6 & 1.0066 \\
+F017-20 & 40.47 & 15878 & 160.8 & 0.9924 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.9953. The isolated-source model predicts 0.9940. The observed range extends from 0.9750 to 1.0256. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 323 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 04. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/017. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 018}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 018 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 14 pixels apart. We use a Gaussian width of 3.2 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S18.} Independent aperture sums for field 018. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F018-01 & 44.31 & 15209 & 161.3 & 0.9505 \\
+F018-02 & 43.24 & 14887 & 160.6 & 0.9304 \\
+F018-03 & 43.81 & 15327 & 161.0 & 0.9579 \\
+F018-04 & 41.38 & 15243 & 159.5 & 0.9527 \\
+F018-05 & 40.68 & 15207 & 159.0 & 0.9505 \\
+F018-06 & 44.69 & 15418 & 161.5 & 0.9636 \\
+F018-07 & 42.57 & 15429 & 160.2 & 0.9643 \\
+F018-08 & 46.16 & 15133 & 162.4 & 0.9458 \\
+F018-09 & 46.62 & 15214 & 162.7 & 0.9509 \\
+F018-10 & 40.81 & 15318 & 159.1 & 0.9574 \\
+F018-11 & 45.45 & 15435 & 162.0 & 0.9647 \\
+F018-12 & 39.44 & 15107 & 158.2 & 0.9442 \\
+F018-13 & 39.11 & 15500 & 158.0 & 0.9688 \\
+F018-14 & 45.94 & 15216 & 162.3 & 0.9510 \\
+F018-15 & 46.42 & 15324 & 162.6 & 0.9578 \\
+F018-16 & 39.08 & 15015 & 158.0 & 0.9385 \\
+F018-17 & 45.30 & 15276 & 161.9 & 0.9547 \\
+F018-18 & 42.00 & 15334 & 159.8 & 0.9584 \\
+F018-19 & 40.56 & 15310 & 158.9 & 0.9569 \\
+F018-20 & 41.82 & 15560 & 159.7 & 0.9725 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.9546. The isolated-source model predicts 0.9561. The observed range extends from 0.9304 to 0.9725. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 324 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 02. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/018. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 019}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 019 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 14 pixels apart. We use a Gaussian width of 4.1 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+\textbf{Table S19.} Independent aperture sums for field 019. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F019-01 & 43.96 & 13671 & 155.8 & 0.8545 \\
+F019-02 & 47.23 & 13673 & 157.9 & 0.8545 \\
+F019-03 & 44.93 & 13786 & 156.4 & 0.8617 \\
+F019-04 & 41.13 & 13924 & 153.9 & 0.8703 \\
+F019-05 & 45.12 & 13692 & 156.5 & 0.8557 \\
+F019-06 & 44.52 & 13595 & 156.1 & 0.8497 \\
+F019-07 & 46.73 & 13692 & 157.5 & 0.8557 \\
+F019-08 & 43.58 & 13575 & 155.5 & 0.8484 \\
+F019-09 & 43.02 & 13621 & 155.2 & 0.8513 \\
+F019-10 & 43.49 & 13633 & 155.5 & 0.8521 \\
+F019-11 & 40.70 & 13595 & 153.7 & 0.8497 \\
+F019-12 & 42.23 & 13766 & 154.7 & 0.8604 \\
+F019-13 & 47.75 & 13552 & 158.2 & 0.8470 \\
+F019-14 & 40.96 & 13623 & 153.8 & 0.8514 \\
+F019-15 & 47.27 & 13471 & 157.9 & 0.8419 \\
+F019-16 & 41.89 & 13451 & 154.4 & 0.8407 \\
+F019-17 & 41.82 & 13515 & 154.4 & 0.8447 \\
+F019-18 & 46.76 & 13695 & 157.6 & 0.8559 \\
+F019-19 & 45.58 & 13497 & 156.8 & 0.8436 \\
+F019-20 & 41.43 & 13740 & 154.1 & 0.8587 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 20 exposures is 0.8524. The isolated-source model predicts 0.8510. The observed range extends from 0.8407 to 0.8703. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 325 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+
+The faintest measurement occurs in exposure 16. Inspect the corresponding annulus before interpreting this point as intrinsic variability. A single low value in this series is consistent with detector noise.
+
+{\small\itshape Archive key F17/019. The underlying source intensities and all detector readings in this catalogue are simulated.\par}
+
+\newpage
+
+{\color{sea}\sffamily\small F17 \quad / \quad SUPPLEMENTARY DATA \hfill FIELD SERIES 020}
+
+{\color{sea}\hrule height .8pt}
+
+{\Large\bfseries Exposure set 020 \quad / \quad Aperture recovery\par}
+
+In this field the two centroids are 14 pixels apart. We use a Gaussian width of 5.2 pixels and a companion-to-target flux ratio of 0.500. Each row gives a separate noise realization after subtraction of the companion model.
+
+The blue marker identifies the reference star. For the final check we reverse the order of the two exposures.
+
+\[ d = x + b. \]
+
+The reading \(x\) is recorded before the offset is added.
+
+Downstream observations begin with an independent sky estimate.
+
+The offset is measured in units of the reference flux. A positive residual means that the companion contributed more light than the target lost outside the aperture.
+
+\textbf{Table S20.} Independent aperture sums for field 020. Flux and its uncertainty are in electrons. Recovery is expressed as a fraction of the injected flux.
+
+{\centering\begin{tabular}{@{}lrrrr@{}}\toprule Exposure & Sky (e$^-$/px) & Flux (e$^-$) & Error (e$^-$) & Recovery \\ \midrule
+F020-01 & 39.94 & 11006 & 144.7 & 0.6879 \\
+F020-02 & 42.65 & 11347 & 146.6 & 0.7092 \\
+F020-03 & 47.68 & 11196 & 150.0 & 0.6998 \\
+F020-04 & 43.56 & 11166 & 147.2 & 0.6979 \\
+F020-05 & 40.52 & 11005 & 145.1 & 0.6878 \\
+F020-06 & 46.02 & 11201 & 148.9 & 0.7000 \\
+F020-07 & 46.63 & 11123 & 149.3 & 0.6952 \\
+F020-08 & 41.56 & 10977 & 145.8 & 0.6860 \\
+\bottomrule\end{tabular}\par}
+
+{\large\bfseries Residuals and quality control}
+
+The mean recovery for these 8 exposures is 0.6955. The isolated-source model predicts 0.6938. The observed range extends from 0.6860 to 0.7092. For the sky variance we include the read noise of three electrons per pixel.
+
+\[ E(r) = 1-\exp\left(-\frac{r^2}{2\sigma^2}\right),\qquad r=8\ {\rm pixels}. \]
+
+The reference curve assumes exact centring. To reproduce this sheet, reset the random stream to seed 326 and draw a sky level before drawing each aperture sum. The quoted error excludes uncertainty in the companion model.
+\end{document}

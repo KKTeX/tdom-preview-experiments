@@ -1,0 +1,22 @@
+\documentclass[tikz,border=3pt]{standalone}
+\definecolor{ocean}{HTML}{006579}
+\definecolor{sun}{HTML}{BC532C}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{scope}[x=.64cm,y=4cm]
+\fill[black!3] (0,0) rectangle (16,1);
+\foreach \y in {0,0.25,0.5,0.75,1}{\draw[black!14] (0,\y)--(16,\y);\node[left] at (0,\y){\y};}
+\foreach \x in {0,2,...,16}{\draw[black!55] (\x,0)--++(0,-.02) node[below]{\x};}
+\draw[black!60] (0,1)--(0,0)--(16,0);
+\draw[black!55,dashed] (8,0)--(8,1.03) node[above]{Adopted radius};
+\foreach \s/\col in {2.5/ocean,5.2/sun}{
+\draw[\col,very thick,domain=0:16,samples=100] plot (\x,{1-exp(-\x*\x/(2*\s*\s))});
+\fill[\col] (8,{1-exp(-32/(\s*\s))}) circle (2pt);
+}
+\node[rotate=90] at (-1.5,.5){Fraction of target flux};
+\node at (8,-.16){Aperture radius (pixels)};
+\draw[ocean,very thick] (16.6,.90)--(17.5,.90) node[right,black]{$\sigma=2.5$};
+\draw[sun,very thick] (16.6,.74)--(17.5,.74) node[right,black]{$\sigma=5.2$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{graphicx}
+\definecolor{ice}{HTML}{75E3ED}
+\definecolor{gold}{HTML}{FFCD65}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small,>=stealth]
+\foreach \file/\tag/\t/\dx in {sharp/a/2.5/0,blurred/b/5.2/7.15}{
+  \begin{scope}[xshift=\dx cm]
+  \node[inner sep=0,anchor=south west] at (0,0){\includegraphics[width=6.9cm]{\file.png}};
+  \node[anchor=north west,text=white,fill=black,fill opacity=.72,text opacity=1,inner sep=4pt] at (.12,5.04) {\textbf{(\tag)}\quad $\sigma=\t$ px};
+  \draw[white,line width=1.3pt] (.35,.39)--(1.50,.39) node[midway,above=2pt,font=\sffamily\scriptsize]{80 px};
+  \draw[ice,line width=.65pt] (3.45,2.59) circle (.115);
+  \draw[gold,dashed,line width=.55pt] (3.45,2.59) circle (.35) (3.45,2.59) circle (.49);
+  \draw[ice,<-] (3.36,2.63)--(2.30,3.18)--(.85,3.18) node[right,above,font=\sffamily\scriptsize]{Target};
+  \draw[gold,<-] (3.85,2.36)--(4.59,1.70)--(6.47,1.70) node[left,above,font=\sffamily\scriptsize]{Sky annulus};
+  \end{scope}}
+\end{tikzpicture}
+\end{document}

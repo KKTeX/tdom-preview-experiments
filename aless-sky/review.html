@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>編集後のプレビューを比較する | F17</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1350px;background:#f6f6f2;color:#172c32;padding:30px 4vw;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}
+header{border-top:4px solid #006979;padding:16px 0 8px}small{color:#006979;letter-spacing:.12em;font-weight:bold}h1{font-size:clamp(22px,3vw,34px);margin:8px 0}p{margin:6px 0 14px}label{font-size:13px;color:#425f63}
+select,button{border:1px solid #b2c3c4;border-radius:5px;background:white;padding:8px 12px;font:inherit;color:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#006979}#bar,.ctrl{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0}
+input{accent-color:#006979;flex:1;min-width:150px}output{min-width:90px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+#view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #d2dcda;border-radius:6px;overflow:hidden}h2{font-size:17px;margin:0;padding:10px 14px 0}article p{font-size:13px;padding:0 14px;color:#42575c}b{color:#006979}
+canvas{display:block;width:100%;border-top:1px solid #e1e7e6;cursor:zoom-in}.meta{padding:10px 14px;font-size:12px;color:#486064;border-top:1px solid #e1e7e6}dialog{padding:0;border:none;max-width:98vw;max-height:98vh}dialog img{max-width:95vw;display:block;cursor:zoom-out}dialog::backdrop{background:#00191dbb}
+footer{border-top:1px solid #92aaa9;margin-top:24px;padding-top:12px;font-size:13px;color:#3c5759}
+@media(max-width:710px){#view{grid-template-columns:1fr}body{padding:15px}.ctrl{gap:8px}select{max-width:95vw}}
+</style>
+<header><small>ALESS　/　F17　　SCREEN RECORDS</small>
+<h1>編集したあと、何がいつ見えたか</h1>
+<p>同じ編集を各方式で行ったときの記録です。スライダーで時刻を変え、画像を押すと見開き全体を確認できます。</p></header>
+<div class="ctrl"><label>編集条件　<select id="case"></select></label><label>反復　<select id="rep"></select></label><button id="zoom">見開きで比較</button></div>
+<div id="desc"></div>
+<div id="bar"><button id="old">編集前</button><button id="back">−100 ms</button><input id="time" type="range" min="0" step="10" value="500" aria-label="最初の入力からの時間"><button id="next">+100 ms</button><button id="end">最後</button><output id="read"></output></div>
+<section id="view"></section>
+<dialog><img alt="記録された見開き"></dialog>
+<footer>各時刻までに取得が終わった直近の画面を表示します。取得終了後は最後の画面を保持します。数値は選択中の試行の値で、複数試行の中央値は集計表にあります。<br>
+「初出」は変更内容が見えた時刻、「位置一致」は観測した要素がすべて正しいページの許容範囲内に収まり、その後も一致した時刻、「全面一致」は表示枠全体が独立組版の参照画像と同じ画素になった時刻です。位置の許容差は縦横それぞれ1ピクセルです。<br>
+ローカルで動く実験用の比較です。TeXpressoやtexlode自体の性能は測っていません。時刻の単位はミリ秒です。</footer>
+<script>
+const data=__DATA__,images=__IMAGES__,by=id=>document.getElementById(id);
+const cases=by('case'),rep=by('rep'),range=by('time'),view=by('view'),dlg=document.querySelector('dialog');
+let closeup=true,items=[],seq=0;
+data.forEach((r,i)=>cases.add(new Option(r.title,i)));
+const source=h=>'data:image/png;base64,'+images[h];
+function options(){
+ let c=data[cases.value];rep.replaceChildren();c.runs.forEach((_,j)=>rep.add(new Option(j+1,j)));
+ by('desc').textContent=c.desc;select();
+}
+function val(x){return x===null?'未到達':Math.round(x).toLocaleString('ja-JP')+' ms'}
+function select(){
+ items=data[cases.value].runs[rep.value];
+ range.max=Math.ceil(Math.max(...items.map(t=>t.end))/10)*10;range.value=500;view.replaceChildren();
+ for(let item of items){
+  let a=document.createElement('article');a.innerHTML='<h2>'+item.name+'</h2><p>初出 <b>'+val(item.first)+'</b>　位置一致 <b>'+val(item.stable)+'</b>　全面一致 '+val(item.exact)+'</p><canvas></canvas><div class="meta"></div>';
+  view.appendChild(a);let canvas=a.querySelector('canvas');
+  canvas.onclick=()=>{dlg.querySelector('img').src=source(canvas.dataset.key);dlg.showModal()};
+ }
+ draw();
+}
+function draw(){
+ const n=++seq,t=+range.value,c=data[cases.value];by('read').textContent=val(t);
+ items.forEach((item,i)=>{
+  const f=item.frames.filter(f=>f[0]<=t).at(-1),a=view.children[i],cv=a.querySelector('canvas');
+  cv.dataset.key=f[1];a.querySelector('.meta').textContent=(f[0]===0?'編集前':'この画面の初回取得　'+val(f[0]))+(item.fallback?'　全文処理に移行':'');
+  const im=new Image();im.onload=()=>{if(n!==seq)return;
+   const [x,y,w,h]=closeup?c.crop:[0,0,1190,842];cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);
+  };im.src=source(f[1]);
+ });
+}
+cases.onchange=options;rep.onchange=select;range.oninput=draw;dlg.onclick=()=>dlg.close();
+by('zoom').onclick=()=>{closeup=!closeup;by('zoom').textContent=closeup?'見開きで比較':'編集箇所を拡大';draw()};
+for(const [id,dx] of [['old',-1e7],['back',-100],['next',100],['end',1e7]])by(id).onclick=()=>{range.value=+range.value+dx;draw()};
+options();
+</script></html>

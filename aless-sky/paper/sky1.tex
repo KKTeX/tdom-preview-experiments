@@ -1,0 +1,43 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\definecolor{sea}{HTML}{00586A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\pdfextension info {/Author (Kosei Kawaguchi) /Title (Measuring faint companions in crowded stellar fields)}
+\begin{document}
+{\color{sea}\sffamily\small SIMULATED OBSERVATIONS \hfill STELLAR PHOTOMETRY \quad / \quad RESEARCH NOTE}
+
+{\color{sea}\hrule height 1pt}
+\medskip
+
+{\LARGE\bfseries Measuring faint companions in crowded stellar fields\par}
+{\large Aperture losses and contamination in paired exposures\par}
+{\small\itshape Synthetic observing programme F17 \hfill Methods and data release}
+
+\textbf{Abstract.} A wider aperture collects more light from a faint star but also admits light from its neighbours. We simulate a pair of sources with a fixed separation and change the width of the point spread function. An eight-pixel aperture collects 99.4 percent of the isolated target flux in the sharper frame and 69.4 percent in the broader frame. We use a second extraction with a masked companion to distinguish aperture losses from contamination.
+
+{\centering\includegraphics[width=137mm]{aperture.pdf}\par}
+{\small\textbf{Figure 1.} Synthetic exposures of the same field. The cyan circle encloses the target. The dashed ring marks the background sample. The companion lies just outside the aperture.\par}
+
+{\large\bfseries 1\quad Measuring the central pair}
+
+The blue marker identifies the reference star. We estimate the sky from the surrounding annulus and retain both flux measurements.
+
+\[ d = x + b. \]
+
+The reading \(x\) is recorded before the offset is added.
+
+Downstream observations begin with an independent sky estimate.
+
+The offset is measured in units of the reference flux. A positive residual means that the companion contributed more light than the target lost outside the aperture.
+
+{\large\bfseries 2\quad Interpreting a change in seeing}
+
+In an isolated image a broad profile always reduces the flux inside a fixed aperture. In a crowded field the wings of a brighter neighbour can reverse the sign of that effect. The two panels illustrate why inspecting the image is useful even when the flux ratio appears stable.
+
+{\small\itshape Data statement. All stars and detector readings are simulated. This article is a fictional test manuscript.\par}
+\end{document}
